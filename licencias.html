@@ -446,6 +446,61 @@
     }
     .gantt-empty { text-align: center; padding: 3.5rem 1rem; color: var(--gris); }
 
+    /* ── PROYECCIÓN (rediseño) ── */
+    .legend-dot.otorgada { background: linear-gradient(135deg,#2563a8,#1a3a6b); }
+    .legend-dot.feriado  { background: #fca5a5; width: 3px; height: 14px; border-radius: 2px; }
+    .proy-filtros { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    .proy-chip { background:white; border:1px solid var(--borde); color:var(--gris); border-radius:20px; padding:0.32rem 0.8rem; font-size:0.78rem; font-weight:700; cursor:pointer; }
+    .proy-chip.activo { background:var(--azul); color:white; border-color:var(--azul); }
+    .proy-chip.pend.activo { background:#d97706; border-color:#d97706; }
+    .proy-acciones { display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; }
+    .proy-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.6rem; margin-bottom:0.9rem; }
+    .proy-stat { background:white; border:1px solid var(--borde); border-radius:10px; padding:0.6rem 0.8rem; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
+    .proy-stat .v { font-size:1.35rem; font-weight:800; color:var(--azul); line-height:1.1; }
+    .proy-stat .l { font-size:0.7rem; color:var(--gris); text-transform:uppercase; letter-spacing:0.04em; margin-top:2px; }
+    .proy-stat.amber .v { color:#b45309; }
+    .proy-stat.verde .v { color:var(--verde); }
+    .proy-aviso { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:8px; padding:0.55rem 0.8rem; font-size:0.8rem; margin-bottom:0.8rem; }
+    .proy-pend { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.9rem; }
+    .proy-pend h4 { font-size:0.82rem; color:#92400e; margin-bottom:0.5rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
+    .proy-pend-lista { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .pend-chip { background:white; border:1px dashed #d97706; border-radius:8px; padding:0.25rem 0.6rem; font-size:0.78rem; color:#78350f; cursor:pointer; font-weight:600; }
+    .pend-chip:hover { background:#fef3c7; }
+    .gantt-total-h { width:58px; min-width:58px; display:flex; align-items:center; justify-content:center; font-size:0.68rem; font-weight:700; border-left:1px solid rgba(255,255,255,0.15); }
+    .gantt-total { width:58px; min-width:58px; display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800; color:var(--azul); border-left:1px solid var(--borde); background:#fafbfd; }
+    .gantt-total.cero { color:#b45309; font-size:0.66rem; font-weight:700; text-align:center; }
+    .gantt-fer { position:absolute; top:0; bottom:0; width:1px; background:#fca5a5; opacity:0.7; pointer-events:none; }
+    .gantt-bar.otorgada { background:linear-gradient(135deg,#2563a8,#1a3a6b); border:1.5px solid #1a3a6b; color:white; }
+    .gantt-bar.otorgada.pasada { background:#94a3b8; border-color:#64748b; color:#f1f5f9; }
+    .gantt-bar.dup { opacity:0.35; }
+    .gantt-bar { font-size:0.62rem; }
+    .gantt-person-name.pendiente { color:#b45309; }
+    .proy-subtitulo { font-size:0.95rem; color:var(--azul); margin:1.4rem 0 0.6rem; }
+    .cob-card { background:white; border:1px solid var(--borde); border-radius:12px; overflow-x:auto; box-shadow:0 1px 5px rgba(0,0,0,0.07); padding:0.6rem; }
+    .cob-fila { display:flex; align-items:center; gap:2px; margin-bottom:2px; min-width:760px; }
+    .cob-mes { width:46px; min-width:46px; font-size:0.72rem; font-weight:800; color:var(--azul); }
+    .cob-celda { flex:1; min-width:22px; height:24px; border-radius:4px; font-size:0.66rem; font-weight:700; display:flex; align-items:center; justify-content:center; background:#f8fafc; color:#94a3b8; cursor:default; }
+    .cob-celda.fin  { background:#eef1f6; color:#cbd5e1; }
+    .cob-celda.fer  { background:#fee2e2; color:#fca5a5; }
+    .cob-celda.vacio{ background:transparent; }
+    .cob-celda.c0   { color:#cbd5e1; }
+    .cob-celda.c1   { background:#fef3c7; color:#92400e; }
+    .cob-celda.c2   { background:#fcd34d; color:#78350f; }
+    .cob-celda.c3   { background:#fb923c; color:#fff; }
+    .cob-celda.c4   { background:#dc2626; color:#fff; }
+    .cob-celda.hoy  { outline:2px solid #ef4444; outline-offset:-2px; }
+    .cob-leyenda { display:flex; gap:0.8rem; flex-wrap:wrap; font-size:0.72rem; color:var(--gris); margin-top:0.5rem; align-items:center; }
+    .cob-leyenda span.sw { display:inline-block; width:14px; height:14px; border-radius:3px; margin-right:4px; vertical-align:middle; }
+    .est-info { background:var(--azul-claro); border:1px solid #bfdbfe; color:#1e3a8a; border-radius:8px; padding:0.5rem 0.7rem; font-size:0.8rem; margin-bottom:0.8rem; line-height:1.4; }
+    .est-info.warn { background:#fffbeb; border-color:#fde68a; color:#78350f; }
+    .fer-fila { display:flex; align-items:center; gap:0.5rem; padding:0.3rem 0; border-bottom:1px solid var(--fondo); font-size:0.82rem; }
+    .fer-fila .f-fecha { width:104px; font-weight:700; color:var(--azul); flex-shrink:0; }
+    .fer-fila .f-nombre { flex:1; }
+    .fer-fila .f-base { font-size:0.65rem; color:var(--gris-claro); }
+    .fer-add { display:flex; gap:0.4rem; margin-top:0.7rem; flex-wrap:wrap; }
+    .fer-add input { padding:0.45rem 0.6rem; border:1px solid var(--borde); border-radius:8px; font-size:0.82rem; }
+    .fer-add input[type=text] { flex:1; min-width:140px; }
+
     /* ── EMPTY STATE ── */
     .empty-state { text-align: center; padding: 3.5rem 1rem; color: var(--gris); }
     .empty-state .ei { font-size: 3rem; margin-bottom: 0.75rem; }
@@ -707,22 +762,35 @@
     </div>
   </div>
 
-  <!-- SECCIÓN 4: PROYECCIÓN (solo estimados) -->
+  <!-- SECCIÓN 4: PROYECCIÓN -->
   <div class="section" id="sec-gantt">
     <div class="gantt-controls">
       <div class="year-nav">
         <button onclick="ganttAño--; renderGantt()">◀</button>
-        <span id="ganttAñoLabel">2026</span>
+        <span id="ganttAñoLabel">2027</span>
         <button onclick="ganttAño++; renderGantt()">▶</button>
       </div>
-      <div class="gantt-legend">
-        <div class="legend-item"><div class="legend-dot estimado"></div> Estimada</div>
-        <div class="legend-item"><div class="legend-dot pasada"></div> Pasada</div>
-        <div class="legend-item"><div class="legend-dot hoy"></div> Hoy</div>
+      <div class="proy-filtros" id="proyFiltros"></div>
+      <div class="proy-acciones">
+        <button class="btn-secondary" onclick="exportarProyeccionExcel()">⬇️ Excel</button>
+        <button class="btn-secondary" onclick="abrirFeriados()">🗓 Feriados</button>
+        <button class="btn-agregar-est" onclick="abrirFormEstimado()">＋ Agregar estimado</button>
       </div>
-      <button class="btn-agregar-est" onclick="abrirFormEstimado()">＋ Agregar estimado</button>
+    </div>
+    <div id="proyAviso"></div>
+    <div class="proy-stats" id="proyStats"></div>
+    <div id="proyPendientes"></div>
+    <div class="gantt-legend" style="margin-bottom:0.9rem; flex-wrap:wrap;">
+      <div class="legend-item"><div class="legend-dot estimado"></div> Estimada</div>
+      <div class="legend-item"><div class="legend-dot otorgada"></div> Otorgada</div>
+      <div class="legend-item"><div class="legend-dot pasada"></div> Pasada</div>
+      <div class="legend-item"><div class="legend-dot hoy"></div> Hoy</div>
+      <div class="legend-item"><div class="legend-dot feriado"></div> Feriado</div>
+      <div class="legend-item" style="color:var(--gris-claro)">Los días se cuentan hábiles: sin sábados, domingos ni feriados.</div>
     </div>
     <div id="ganttContenido"></div>
+    <h3 class="proy-subtitulo">👥 Cobertura — personas fuera por día</h3>
+    <div id="proyCobertura"></div>
   </div>
 
 </main>
@@ -766,14 +834,15 @@
   </div>
 </div>
 
-<!-- FORM: Agregar estimado -->
+<!-- FORM: Agregar / editar estimado -->
 <div class="form-overlay" id="formOverlay" onclick="cerrarFormSiOverlay(event)">
   <div class="form-box">
     <div class="form-header">
-      <h3>📅 Agregar Licencia Estimada</h3>
+      <h3 id="formTitulo">📅 Agregar Licencia Estimada</h3>
       <button class="modal-close" onclick="cerrarFormEstimado()">✕</button>
     </div>
     <div class="form-body">
+      <input type="hidden" id="fId">
       <div class="form-group" style="position:relative;">
         <label>Personal</label>
         <input type="text" id="estBusqueda" autocomplete="off" placeholder="LP, apellido o nombre… (opcional)"
@@ -786,14 +855,19 @@
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Fecha inicio * <small style="font-weight:400">(dd/mm/aaaa)</small></label>
-          <input type="text" id="fIni" placeholder="dd/mm/aaaa" maxlength="10">
+          <label>Fecha inicio *</label>
+          <input type="date" id="fIni" oninput="estCalc('ini')">
         </div>
         <div class="form-group">
-          <label>Fecha fin * <small style="font-weight:400">(dd/mm/aaaa)</small></label>
-          <input type="text" id="fFin" placeholder="dd/mm/aaaa" maxlength="10">
+          <label>Días hábiles</label>
+          <input type="number" id="fDias" min="1" max="120" placeholder="Ej: 15" oninput="estCalc('dias')">
         </div>
       </div>
+      <div class="form-group">
+        <label>Fecha fin * <small style="font-weight:400;text-transform:none">(se calcula sola con los días, o cargala y te cuenta los días)</small></label>
+        <input type="date" id="fFin" oninput="estCalc('fin')">
+      </div>
+      <div class="est-info" id="estInfo">Elegí el inicio y la cantidad de días hábiles: te calculo el fin y el reintegro.</div>
       <div class="form-group">
         <label>Nota</label>
         <textarea id="fNota" placeholder="Ej: Tentativo primer semestre…"></textarea>
@@ -803,6 +877,27 @@
       <button class="btn-secondary" onclick="cerrarFormEstimado()">Cancelar</button>
       <button class="btn-primary" id="btnGuardarEst" onclick="guardarEstimado()">💾 Guardar</button>
     </div>
+  </div>
+</div>
+
+<!-- FERIADOS (los que se descuentan al contar días hábiles) -->
+<div class="form-overlay" id="feriadosOverlay" onclick="cerrarFeriadosSiOverlay(event)">
+  <div class="form-box" style="max-width:560px;">
+    <div class="form-header">
+      <h3 id="feriadosTitulo">🗓 Feriados</h3>
+      <button class="modal-close" onclick="cerrarFeriados()">✕</button>
+    </div>
+    <div class="form-body">
+      <div class="est-info" style="margin-bottom:0.8rem;">Los días marcados con ✔ no cuentan como hábiles. Si el Gobierno decreta un puente o cambia un traslado, agregalo acá y todos los cálculos se actualizan.</div>
+      <div id="feriadosLista"></div>
+      <div class="fer-add">
+        <input type="date" id="ferFecha">
+        <input type="text" id="ferNombre" placeholder="Nombre (ej: Puente turístico)">
+        <button class="btn-primary" onclick="agregarFeriado()">＋ Agregar</button>
+      </div>
+      <div class="est-info" id="feriadosNota" style="margin-top:0.6rem;"></div>
+    </div>
+    <div class="form-footer"><button class="btn-secondary" onclick="cerrarFeriados()">Cerrar</button></div>
   </div>
 </div>
 
@@ -849,6 +944,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
 
   // ============================================================
@@ -910,7 +1006,7 @@
   var todas        = [];   // registros + datos de personal_tiro ya unidos (lo que usa toda la UI)
   var query        = '';
   var tabAct       = 'ultima';
-  var ganttAño     = new Date().getFullYear();
+  var ganttAño     = (new Date().getMonth() >= 8) ? new Date().getFullYear() + 1 : new Date().getFullYear();   // de septiembre en adelante se planifica el año que viene
 
   var _vigentes = [], _proximas = [], _ultimas = [];
   var _ganttItems = {};
@@ -989,7 +1085,7 @@
       if (!res.data) { mostrarPantalla('denegado', session.user.email); return; }
       mostrarPantalla('app', session.user.email);
       window.SOLO_LECTURA = (res.data.rol === 'visual');
-      if (window.SOLO_LECTURA) aplicarModoSoloLectura(['adjuntarPdfExistente', 'borrarEstimado', 'confirmarEliminarLicencia', 'confirmarGuardarLicencia', 'guardarEstimado', 'importarPdfsHistoricos', 'abrirFormEstimado', 'emparejarManualmente']);
+      if (window.SOLO_LECTURA) aplicarModoSoloLectura(['adjuntarPdfExistente', 'borrarEstimado', 'confirmarEliminarLicencia', 'confirmarGuardarLicencia', 'guardarEstimado', 'importarPdfsHistoricos', 'abrirFormEstimado', 'editarEstimado', 'cargarFechasDe', 'agregarFeriado', 'borrarFeriado', 'toggleDescuenta', 'emparejarManualmente']);
       await cargarDatos();
     } finally {
       _sesionEnCurso = false;
@@ -1100,6 +1196,7 @@
       personalMapa = {};
       personalTiro.forEach(function(p) { personalMapa[p.lp] = p; });
 
+      await cargarFeriados();
       unirDatos();
       document.getElementById('statusBar').classList.remove('show');
       renderizar();
@@ -1597,79 +1694,306 @@
     setTab('personal', document.querySelectorAll('.nav-tab')[2]);
   }
 
-  // ── GANTT — solo estimados ─────────────────────────────────────
+  // ── Helpers de calendario ───────────────────────────────────────
   function diasEnAño(a) { return (a%4===0 && (a%100!==0||a%400===0)) ? 366 : 365; }
-  function diaDelAño(fecha, año) { return Math.floor((fecha - new Date(año,0,1)) / 86400000); }
+  function diaDelAño(fecha, año) { return Math.round((new Date(fecha.getFullYear(),fecha.getMonth(),fecha.getDate()) - new Date(año,0,1)) / 86400000); }
   function pct(dia, total) { return (dia/total*100).toFixed(4)+'%'; }
+
+  // ============================================================
+  // PROYECCIÓN — equipo completo, días hábiles, pendientes y cobertura
+  // ============================================================
+  // Feriados nacionales 2027 (Ley 27.399; verificados contra dos fuentes).
+  // [nombre, descuenta]. Jueves Santo es "día no laborable" (no feriado):
+  // por defecto NO se descuenta — así lo cuenta la planilla de la
+  // proyección 2027. Todo se puede cambiar/agregar desde "🗓 Feriados"
+  // (tabla licencias_feriados, ver licencias_feriados_schema.sql).
+  var FERIADOS_BASE = {
+    '2027-01-01': ['Año Nuevo', 1],
+    '2027-02-08': ['Carnaval', 1],
+    '2027-02-09': ['Carnaval', 1],
+    '2027-03-24': ['Día Nacional de la Memoria', 1],
+    '2027-03-25': ['Jueves Santo (día no laborable)', 0],
+    '2027-03-26': ['Viernes Santo', 1],
+    '2027-04-02': ['Día del Veterano y Caídos en Malvinas', 1],
+    '2027-05-01': ['Día del Trabajador', 1],
+    '2027-05-25': ['Revolución de Mayo', 1],
+    '2027-06-20': ['Paso a la Inmortalidad de Belgrano', 1],
+    '2027-06-21': ['Paso a la Inmortalidad de Güemes (trasladado)', 1],
+    '2027-07-09': ['Día de la Independencia', 1],
+    '2027-08-16': ['Paso a la Inmortalidad de San Martín (trasladado)', 1],
+    '2027-10-11': ['Respeto a la Diversidad Cultural (trasladado)', 1],
+    '2027-11-20': ['Día de la Soberanía Nacional', 1],
+    '2027-12-08': ['Inmaculada Concepción', 1],
+    '2027-12-25': ['Navidad', 1]
+  };
+  var feriadosTabla = {};       // iso -> {nombre, descuenta}  (lo que hay en la tabla licencias_feriados)
+  var feriadosTablaOk = true;
+  var proyFiltro = 'todos';     // todos | con | pend
+  var _plan = null;             // último plan armado (lo usa el Excel)
+  var _estPersonaElegida = null, _estModo = 'dias';
+  var DIAS_ES = ['dom','lun','mar','mié','jue','vie','sáb'];
+
+  function feriadoInfo(iso) {
+    if (feriadosTabla[iso]) return feriadosTabla[iso];
+    var b = FERIADOS_BASE[iso];
+    return b ? { nombre: b[0], descuenta: !!b[1] } : null;
+  }
+  function esHabil(d) {
+    var w = d.getDay();
+    if (w === 0 || w === 6) return false;
+    var f = feriadoInfo(isoDate(d));
+    return !(f && f.descuenta);
+  }
+  function contarHabiles(a, b) {
+    var n = 0, d = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+    var fin = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    while (d <= fin) { if (esHabil(d)) n++; d.setDate(d.getDate() + 1); }
+    return n;
+  }
+  // Fecha del último día de licencia, contando n días hábiles desde ini (inclusive).
+  function finPorDias(ini, n) {
+    var d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate()), c = 0, g = 0;
+    while (g++ < 1000) {
+      if (esHabil(d)) { c++; if (c >= n) return d; }
+      d.setDate(d.getDate() + 1);
+    }
+    return null;
+  }
+  function reintegroDe(fin) {
+    var d = new Date(fin.getFullYear(), fin.getMonth(), fin.getDate() + 1), g = 0;
+    while (!esHabil(d) && g++ < 60) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function fmtLargo(d) { return d ? DIAS_ES[d.getDay()] + ' ' + isoAddmmyyyy(isoDate(d)) : '—'; }
+  function añoTieneFeriados(año) {
+    var p = String(año) + '-';
+    return Object.keys(FERIADOS_BASE).concat(Object.keys(feriadosTabla)).some(function(k) { return k.indexOf(p) === 0; });
+  }
+
+  async function cargarFeriados() {
+    try {
+      var r = await supabaseClient.from('licencias_feriados').select('*');
+      if (r.error) throw r.error;
+      feriadosTabla = {};
+      (r.data || []).forEach(function(f) { feriadosTabla[String(f.fecha).slice(0,10)] = { nombre: f.nombre || '', descuenta: f.descuenta !== false }; });
+      feriadosTablaOk = true;
+    } catch (e) {
+      feriadosTablaOk = false;   // la tabla todavía no existe: se usan los feriados base del código
+      console.warn('licencias_feriados no disponible, uso feriados base:', e.message || e);
+    }
+  }
+
+  // ── Armado del plan de un año ────────────────────────────────
+  function nombrePersona(p) { return [p.grado, (p.apellido||'') + (p.nombres ? ', ' + p.nombres : '')].filter(Boolean).join(' '); }
+
+  function armarPlan(año) {
+    var iniA = new Date(año,0,1), finA = new Date(año,11,31);
+    var filas = [], porKey = {};
+    personalTiro.forEach(function(p) {
+      var r = { key: 'lp:' + p.lp, lp: p.lp, persona: p, nombre: nombrePersona(p), meta: 'LP ' + p.lp, items: [] };
+      filas.push(r); porKey[r.key] = r;
+    });
+    function filaDe(lp, nombre) {
+      if (lp && porKey['lp:' + lp]) return porKey['lp:' + lp];
+      if (!lp && nombre) {
+        // estimado cargado solo con el apellido: lo ubico si hay una única persona con ese apellido
+        var ap = norm(String(nombre).split(',')[0].trim());
+        var cand = personalTiro.filter(function(p) { return norm(p.apellido) === ap; });
+        if (cand.length === 1) return porKey['lp:' + cand[0].lp];
+      }
+      var k = 'n:' + norm(nombre || lp);
+      if (!porKey[k]) { porKey[k] = { key: k, lp: lp || '', persona: null, nombre: nombre || lp || '—', meta: lp ? 'LP ' + lp + ' (fuera de Personal Tiro)' : 'sin LP', items: [], extra: true }; filas.push(porKey[k]); }
+      return porKey[k];
+    }
+    var reales = [];
+    registros.forEach(function(r) {
+      var i = parseFechaObj(r.fecha_inicio), f = parseFechaObj(r.fecha_fin);
+      if (!i || !f || i > finA || f < iniA) return;
+      var fila = filaDe(r.lp, null);
+      var it = { tipo: 'real', id: 'r_' + r.id, ini: i, fin: f, nota: r.cod_ctr_lic ? 'CodCtrLic ' + r.cod_ctr_lic : '', raw: r, fila: fila };
+      fila.items.push(it); reales.push(it);
+    });
+    estimados.forEach(function(e) {
+      var i = parseFechaObj(e.fecha_inicio), f = parseFechaObj(e.fecha_fin);
+      if (!i || !f || i > finA || f < iniA) return;
+      var fila = filaDe(e.lp, e.nombre);
+      var it = { tipo: 'est', id: 'e_' + e.id, ini: i, fin: f, nota: e.nota || '', raw: e, fila: fila };
+      // si ya existe la licencia real de esa persona en esas fechas, el estimado queda "cubierto" y no suma
+      it.dup = fila.items.some(function(o) { return o.tipo === 'real' && o.ini <= f && o.fin >= i; });
+      fila.items.push(it);
+    });
+    var hoy = new Date(); hoy.setHours(0,0,0,0);
+    var cob = {};   // iso -> [nombres]
+    filas.forEach(function(r) {
+      r.items.sort(function(a,b) { return a.ini - b.ini; });
+      r.total = 0;
+      r.items.forEach(function(it) {
+        it.habiles = contarHabiles(it.ini, it.fin);
+        it.reint = reintegroDe(it.fin);
+        it.pasada = it.fin < hoy;
+        if (it.dup) return;
+        var a = it.ini < iniA ? iniA : it.ini, b = it.fin > finA ? finA : it.fin;
+        var d = new Date(a);
+        while (d <= b) {
+          if (esHabil(d)) { r.total++; var k = isoDate(d); (cob[k] = cob[k] || []).push(r.nombre); }
+          d.setDate(d.getDate() + 1);
+        }
+      });
+      r.pend = !r.items.some(function(it) { return !it.dup; });
+    });
+    filas.sort(function(a,b) { return (a.extra?1:0) - (b.extra?1:0) || a.nombre.localeCompare(b.nombre, 'es'); });
+    return { año: año, filas: filas, cob: cob };
+  }
+
+  function setProyFiltro(f) { proyFiltro = f; renderGantt(); }
 
   function renderGantt() {
     var año = ganttAño, total = diasEnAño(año);
-    var iniAño = new Date(año,0,1), finAño = new Date(año,11,31,23,59,59);
     document.getElementById('ganttAñoLabel').textContent = año;
     _ganttItems = {};
+    var plan = _plan = armarPlan(año);
+    var filas = plan.filas;
+    var pendientes = filas.filter(function(r) { return r.pend; });
+    var conFechas = filas.filter(function(r) { return !r.pend; });
 
-    var enAño = estimados.filter(e => {
-      var ini = parseFechaObj(e.fecha_inicio), fin = parseFechaObj(e.fecha_fin);
-      return ini && fin && ini <= finAño && fin >= iniAño;
-    });
+    // aviso si el año no tiene feriados cargados
+    document.getElementById('proyAviso').innerHTML = añoTieneFeriados(año) ? '' :
+      '<div class="proy-aviso">⚠️ No hay feriados cargados para ' + año + ': por ahora los días hábiles solo descuentan sábados y domingos. Cargalos desde <b>🗓 Feriados</b>.</div>';
 
-    var contenedor = document.getElementById('ganttContenido');
-    if (!enAño.length) {
-      contenedor.innerHTML = `<div class="gantt-empty"><div style="font-size:3rem;margin-bottom:1rem">📅</div><p>No hay licencias estimadas para ${año}.<br>
-        <span style="font-size:0.82rem;color:var(--gris-claro)">Usá <strong>＋ Agregar estimado</strong> para proyectar fechas.</span></p></div>`;
-      return;
+    // filtros
+    document.getElementById('proyFiltros').innerHTML =
+      '<button class="proy-chip' + (proyFiltro==='todos'?' activo':'') + '" onclick="setProyFiltro(\'todos\')">Todos (' + filas.length + ')</button>' +
+      '<button class="proy-chip' + (proyFiltro==='con'?' activo':'') + '" onclick="setProyFiltro(\'con\')">Con fechas (' + conFechas.length + ')</button>' +
+      '<button class="proy-chip pend' + (proyFiltro==='pend'?' activo':'') + '" onclick="setProyFiltro(\'pend\')">⏳ Pendientes (' + pendientes.length + ')</button>';
+
+    // tarjetas resumen
+    var totalDias = filas.reduce(function(s,r) { return s + r.total; }, 0);
+    var pico = 0, picoFecha = '';
+    Object.keys(plan.cob).forEach(function(k) { if (plan.cob[k].length > pico) { pico = plan.cob[k].length; picoFecha = k; } });
+    document.getElementById('proyStats').innerHTML =
+      '<div class="proy-stat"><div class="v">' + filas.filter(function(r){return !r.extra;}).length + '</div><div class="l">Personal del equipo</div></div>' +
+      '<div class="proy-stat verde"><div class="v">' + conFechas.length + '</div><div class="l">Con fechas cargadas</div></div>' +
+      '<div class="proy-stat amber"><div class="v">' + pendientes.length + '</div><div class="l">Pendientes de pasar fechas</div></div>' +
+      '<div class="proy-stat"><div class="v">' + totalDias + '</div><div class="l">Días hábiles proyectados</div></div>' +
+      '<div class="proy-stat"><div class="v">' + pico + '</div><div class="l">Pico de personas fuera' + (pico ? ' · ' + isoAddmmyyyy(picoFecha).slice(0,5) : '') + '</div></div>';
+
+    // panel de pendientes
+    var pp = document.getElementById('proyPendientes');
+    if (pendientes.length) {
+      pp.innerHTML = '<div class="proy-pend"><h4><span>⏳ Todavía sin fechas en ' + año + ' (' + pendientes.length + ') — tocá un nombre para cargarle la licencia</span>' +
+        '<button class="btn-secondary" style="padding:3px 10px;font-size:0.72rem;" onclick="copiarPendientes()">📋 Copiar lista</button></h4><div class="proy-pend-lista">' +
+        pendientes.map(function(r) { return '<span class="pend-chip" onclick="cargarFechasDe(\'' + esc(r.lp) + '\')">' + esc(r.nombre) + '</span>'; }).join('') + '</div></div>';
+    } else {
+      pp.innerHTML = '<div class="proy-pend" style="background:#f0fdf4;border-color:#bbf7d0;"><h4 style="color:#166534;margin:0;">✅ Todo el personal tiene fechas cargadas para ' + año + '.</h4></div>';
     }
 
+    // gantt
+    var visibles = filas.filter(function(r) { return proyFiltro === 'todos' || (proyFiltro === 'pend' ? r.pend : !r.pend); });
+    var contenedor = document.getElementById('ganttContenido');
+    if (!visibles.length) {
+      contenedor.innerHTML = '<div class="gantt-empty"><div style="font-size:3rem;margin-bottom:1rem">📅</div><p>No hay nada para mostrar con este filtro en ' + año + '.</p></div>';
+      renderCobertura(plan);
+      return;
+    }
     var hoy = new Date(); hoy.setHours(0,0,0,0);
-    var diaHoy = diaDelAño(hoy, año);
-    var todayLine = (hoy >= iniAño && hoy <= finAño) ? `<div class="gantt-today-line" style="left:${pct(diaHoy,total)}"><div class="gantt-today-tip">HOY</div></div>` : '';
-    var gridLines = MESES.map(() => `<div class="gantt-grid-line"></div>`).join('');
-    var monthHeaders = MESES.map(m => `<div class="gantt-month">${m}</div>`).join('');
-    var sorted = [...enAño].sort((a,b) => (a.nombre||'').localeCompare(b.nombre||'','es'));
+    var iniAño = new Date(año,0,1), finAño = new Date(año,11,31,23,59,59);
+    var todayLine = (hoy >= iniAño && hoy <= finAño) ? '<div class="gantt-today-line" style="left:' + pct(diaDelAño(hoy, año), total) + '"><div class="gantt-today-tip">HOY</div></div>' : '';
+    var gridLines = MESES.map(function() { return '<div class="gantt-grid-line"></div>'; }).join('');
+    var monthHeaders = MESES.map(function(m) { return '<div class="gantt-month">' + m + '</div>'; }).join('');
+    var ticks = '';
+    for (var d = new Date(año,0,1); d <= finAño; d.setDate(d.getDate() + 1)) {
+      var fi = feriadoInfo(isoDate(d));
+      if (fi && fi.descuenta && d.getDay() !== 0 && d.getDay() !== 6)
+        ticks += '<div class="gantt-fer" style="left:' + pct(diaDelAño(d, año), total) + '" title="' + esc(isoAddmmyyyy(isoDate(d)).slice(0,5) + ' · ' + fi.nombre) + '"></div>';
+    }
 
-    var filas = sorted.map(e => {
-      var nombre = e.nombre || '—';
-      var meta = [e.jerarquia, e.lp ? 'LP '+e.lp : ''].filter(Boolean).join(' · ');
-      var ini = parseFechaObj(e.fecha_inicio), fin = parseFechaObj(e.fecha_fin);
-      var bar = '';
-      if (ini && fin) {
-        var efIni = ini < iniAño ? iniAño : ini, efFin = fin > finAño ? finAño : fin;
+    var html = visibles.map(function(r) {
+      var bars = r.items.map(function(it) {
+        var efIni = it.ini < iniAño ? iniAño : it.ini, efFin = it.fin > finAño ? finAño : it.fin;
         var dIni = diaDelAño(efIni, año), dFin = diaDelAño(efFin, año), dur = dFin - dIni + 1;
-        if (dur > 0) {
-          var pasada = fin < hoy;
-          var barId = 'e_' + e.id;
-          _ganttItems[barId] = e;
-          var label = dur >= 5 ? `${isoAddmmyyyy(e.fecha_inicio)} – ${isoAddmmyyyy(e.fecha_fin)}` : '';
-          bar = `<div class="gantt-bar estimado${pasada ? ' pasada' : ''}" style="left:${pct(dIni,total)};width:${pct(dur,total)}" onclick="abrirDetalle('${barId}')">${esc(label)}</div>`;
-        }
-      }
-      return `<div class="gantt-row">
-        <div class="gantt-person"><div class="gantt-person-name" title="${esc(nombre)}">${esc(nombre)}</div><div class="gantt-person-meta">${esc(meta)}</div></div>
-        <div class="gantt-timeline"><div class="gantt-grid-lines">${gridLines}</div>${todayLine}${bar}</div>
-      </div>`;
+        if (dur <= 0) return '';
+        _ganttItems[it.id] = it;
+        var label = dur >= 6 ? it.habiles + ' d' : '';
+        var cls = 'gantt-bar ' + (it.tipo === 'real' ? 'otorgada' : 'estimado') + (it.pasada ? ' pasada' : '') + (it.dup ? ' dup' : '');
+        var tip = (it.tipo === 'real' ? 'Otorgada' : 'Estimada') + ' · ' + isoAddmmyyyy(isoDate(it.ini)) + ' al ' + isoAddmmyyyy(isoDate(it.fin)) + ' · ' + it.habiles + ' días hábiles';
+        return '<div class="' + cls + '" style="left:' + pct(dIni,total) + ';width:' + pct(dur,total) + '" title="' + esc(tip) + '" onclick="abrirDetalle(\'' + it.id + '\')">' + label + '</div>';
+      }).join('');
+      return '<div class="gantt-row">' +
+        '<div class="gantt-person"><div class="gantt-person-name' + (r.pend ? ' pendiente' : '') + '" title="' + esc(r.nombre) + '">' + esc(r.nombre) + '</div><div class="gantt-person-meta">' + esc(r.meta) + '</div></div>' +
+        '<div class="gantt-timeline"><div class="gantt-grid-lines">' + gridLines + '</div>' + ticks + todayLine + bars + '</div>' +
+        (r.pend ? '<div class="gantt-total cero">⏳ sin fechas</div>' : '<div class="gantt-total">' + r.total + '</div>') +
+        '</div>';
     }).join('');
 
-    contenedor.innerHTML = `<div class="gantt-card"><div class="gantt-inner">
-      <div class="gantt-header-row"><div class="gantt-name-col">Proyectado <span style="font-weight:400;opacity:0.7">(${sorted.length})</span></div><div class="gantt-months">${monthHeaders}</div></div>
-      <div class="gantt-body">${filas}</div>
-    </div></div>`;
+    contenedor.innerHTML = '<div class="gantt-card"><div class="gantt-inner" style="min-width:820px;">' +
+      '<div class="gantt-header-row"><div class="gantt-name-col">Equipo <span style="font-weight:400;opacity:0.7">(' + visibles.length + ')</span></div><div class="gantt-months">' + monthHeaders + '</div><div class="gantt-total-h">Háb.</div></div>' +
+      '<div class="gantt-body">' + html + '</div></div></div>';
+    renderCobertura(plan);
   }
 
+  // ── Cobertura: cuántas personas están fuera cada día ─────────
+  function renderCobertura(plan) {
+    var año = plan.año, hoyIso = isoDate(new Date());
+    var out = '';
+    for (var m = 0; m < 12; m++) {
+      var celdas = '';
+      var dias = new Date(año, m + 1, 0).getDate();
+      for (var dd = 1; dd <= 31; dd++) {
+        if (dd > dias) { celdas += '<div class="cob-celda vacio"></div>'; continue; }
+        var d = new Date(año, m, dd), k = isoDate(d), fi = feriadoInfo(k), w = d.getDay();
+        var lista = plan.cob[k] || [], n = lista.length;
+        var cls = 'cob-celda', txt = dd, tip = DIAS_ES[w] + ' ' + isoAddmmyyyy(k);
+        if (w === 0 || w === 6) { cls += ' fin'; }
+        else if (fi && fi.descuenta) { cls += ' fer'; tip += ' · ' + fi.nombre; }
+        else if (n > 0) { cls += ' c' + Math.min(n, 4); txt = n; tip += ' · ' + n + ' fuera: ' + lista.join('; '); }
+        else { cls += ' c0'; }
+        if (k === hoyIso) cls += ' hoy';
+        celdas += '<div class="' + cls + '" title="' + esc(tip) + '">' + txt + '</div>';
+      }
+      out += '<div class="cob-fila"><div class="cob-mes">' + MESES[m] + '</div>' + celdas + '</div>';
+    }
+    document.getElementById('proyCobertura').innerHTML = '<div class="cob-card">' + out +
+      '<div class="cob-leyenda"><span><span class="sw" style="background:#f8fafc;border:1px solid #e2e8f0"></span>nadie fuera (número = día)</span>' +
+      '<span><span class="sw" style="background:#fef3c7"></span>1</span><span><span class="sw" style="background:#fcd34d"></span>2</span>' +
+      '<span><span class="sw" style="background:#fb923c"></span>3</span><span><span class="sw" style="background:#dc2626"></span>4 o más</span>' +
+      '<span><span class="sw" style="background:#fee2e2"></span>feriado</span><span><span class="sw" style="background:#eef1f6"></span>fin de semana</span>' +
+      '<span style="color:var(--gris-claro)">Pasá el mouse por un día para ver quiénes están fuera.</span></div></div>';
+  }
+
+  function copiarPendientes() {
+    if (!_plan) return;
+    var txt = _plan.filas.filter(function(r) { return r.pend; }).map(function(r) { return r.nombre; }).join('\n');
+    try { navigator.clipboard.writeText(txt).then(function() { mostrarStatus('ok', '✅ Lista de pendientes copiada.'); setTimeout(function() { document.getElementById('statusBar').classList.remove('show'); }, 2500); }); }
+    catch (e) { alert(txt); }
+  }
+  function cargarFechasDe(lp) {
+    var p = personalMapa[lp];
+    abrirFormEstimado(p || null);
+  }
+
+  // ── Detalle de una barra ─────────────────────────────────────
   function abrirDetalle(barId) {
-    var e = _ganttItems[barId];
-    if (!e) return;
+    var it = _ganttItems[barId];
+    if (!it) return;
+    var r = it.fila, real = it.tipo === 'real';
     var filas = [
-      { l: 'Nombre', v: e.nombre || '—' }, { l: 'Jerarquía', v: e.jerarquia || '—' },
-      { l: 'LP', v: e.lp || '—' }, { l: 'DNI', v: e.dni || '—' }, { l: 'Dependencia', v: e.dependencia || '—' },
-      { l: 'Fecha inicio', v: isoAddmmyyyy(e.fecha_inicio) }, { l: 'Fecha fin', v: isoAddmmyyyy(e.fecha_fin) },
+      { l: 'Tipo', v: real ? 'Licencia otorgada' : 'Estimada' + (it.dup ? ' (ya cubierta por una otorgada)' : '') },
+      { l: 'Inicio', v: fmtLargo(it.ini) }, { l: 'Fin', v: fmtLargo(it.fin) },
+      { l: 'Días hábiles', v: String(it.habiles) },
+      { l: 'Reintegro', v: fmtLargo(it.reint) }
     ];
-    var html = filas.map(({l,v}) => `<div class="detalle-row"><span class="dr-l">${l}</span><span class="dr-v">${esc(v)}</span></div>`).join('');
-    if (e.nota) html += `<div class="detalle-nota"><strong>Nota</strong>${esc(e.nota)}</div>`;
+    var html = filas.map(function(x) { return '<div class="detalle-row"><span class="dr-l">' + x.l + '</span><span class="dr-v">' + esc(x.v) + '</span></div>'; }).join('');
+    if (it.nota) html += '<div class="detalle-nota"><strong>Nota</strong>' + esc(it.nota) + '</div>';
+    var badge = document.querySelector('#detalleOverlay .detalle-badge');
+    badge.textContent = real ? '✅ OTORGADA' : '📐 ESTIMADO';
+    badge.style.cssText = real ? 'background:#dbeafe;color:#1a3a6b;border:1px solid #2563a8;' : '';
     document.getElementById('detalleBody').innerHTML =
-      `<div class="detalle-nombre">${esc(e.nombre||'—')}</div>
-       <div class="detalle-meta">${esc([e.jerarquia, e.lp?'LP '+e.lp:''].filter(Boolean).join(' · '))}</div>${html}`;
-    document.getElementById('detalleFooter').innerHTML =
-      `<button class="btn-danger" onclick="borrarEstimado('${e.id}')">🗑 Eliminar</button><button class="btn-secondary" onclick="cerrarDetalle()">Cerrar</button>`;
+      '<div class="detalle-nombre">' + esc(r.nombre) + '</div><div class="detalle-meta">' + esc(r.meta) + '</div>' + html;
+    document.getElementById('detalleFooter').innerHTML = real
+      ? '<button class="btn-secondary" onclick="cerrarDetalle()">Cerrar</button>'
+      : '<button class="btn-danger" onclick="borrarEstimado(\'' + it.raw.id + '\')">🗑 Eliminar</button>' +
+        '<button class="btn-secondary" onclick="editarEstimado(\'' + it.raw.id + '\')">✏️ Editar</button>' +
+        '<button class="btn-secondary" onclick="cerrarDetalle()">Cerrar</button>';
     document.getElementById('detalleOverlay').classList.add('open');
   }
   function cerrarDetalle() { document.getElementById('detalleOverlay').classList.remove('open'); }
@@ -1683,24 +2007,73 @@
     await cargarDatos();
   }
 
-  // ── FORM ESTIMADO ──────────────────────────────────────────────
-  var _estPersonaElegida = null;
-  function abrirFormEstimado() {
-    _estPersonaElegida = null;
-    ['estBusqueda','fNombre','fIni','fFin','fNota'].forEach(id => document.getElementById(id).value = '');
+  // ── Formulario de estimado (alta y edición) ──────────────────
+  function abrirFormEstimado(persona) {
+    _estPersonaElegida = null; _estModo = 'dias';
+    ['estBusqueda','fNombre','fIni','fFin','fNota','fDias','fId'].forEach(function(id) { document.getElementById(id).value = ''; });
+    document.getElementById('formTitulo').textContent = '📅 Agregar Licencia Estimada';
+    if (persona && persona.lp) {
+      _estPersonaElegida = persona;
+      document.getElementById('fNombre').value = (persona.apellido||'') + ', ' + (persona.nombres||'');
+    }
+    estCalc('ini');
+    document.getElementById('formOverlay').classList.add('open');
+  }
+  function editarEstimado(id) {
+    var e = estimados.find(function(x) { return x.id === id; });
+    if (!e) return;
+    cerrarDetalle();
+    _estPersonaElegida = null; _estModo = 'fin';
+    document.getElementById('estBusqueda').value = '';
+    document.getElementById('fId').value = e.id;
+    document.getElementById('fNombre').value = e.nombre || '';
+    document.getElementById('fIni').value = String(e.fecha_inicio).slice(0,10);
+    document.getElementById('fFin').value = String(e.fecha_fin).slice(0,10);
+    document.getElementById('fNota').value = e.nota || '';
+    document.getElementById('formTitulo').textContent = '✏️ Editar Licencia Estimada';
+    estCalc('fin');
     document.getElementById('formOverlay').classList.add('open');
   }
   function cerrarFormEstimado() { document.getElementById('formOverlay').classList.remove('open'); }
   function cerrarFormSiOverlay(e) { if (e.target === document.getElementById('formOverlay')) cerrarFormEstimado(); }
 
+  // Cálculo bidireccional: inicio + días hábiles → fin  /  inicio + fin → días hábiles
+  function estCalc(origen) {
+    var info = document.getElementById('estInfo');
+    var ini = parseFechaObj(document.getElementById('fIni').value);
+    if (origen === 'fin') _estModo = 'fin'; else if (origen === 'dias') _estModo = 'dias';
+    if (!ini) { info.className = 'est-info'; info.textContent = 'Elegí el inicio y la cantidad de días hábiles: te calculo el fin y el reintegro.'; return; }
+    var fin = null, n = 0;
+    if (_estModo === 'dias') {
+      n = parseInt(document.getElementById('fDias').value, 10);
+      if (n > 0) { fin = finPorDias(ini, n); if (fin) document.getElementById('fFin').value = isoDate(fin); }
+    } else {
+      fin = parseFechaObj(document.getElementById('fFin').value);
+      if (fin && fin >= ini) { n = contarHabiles(ini, fin); document.getElementById('fDias').value = n; } else fin = null;
+    }
+    var avisos = [];
+    if (!esHabil(ini)) {
+      var fi = feriadoInfo(isoDate(ini));
+      avisos.push('El inicio cae en ' + (ini.getDay() === 0 || ini.getDay() === 6 ? 'fin de semana' : 'feriado (' + (fi ? fi.nombre : '') + ')') + ': los días se cuentan desde el próximo día hábil.');
+    }
+    if (!añoTieneFeriados(ini.getFullYear())) avisos.push('No hay feriados cargados para ' + ini.getFullYear() + ' (solo se descuentan fines de semana).');
+    if (fin) {
+      info.className = 'est-info' + (avisos.length ? ' warn' : '');
+      info.innerHTML = '<b>' + n + ' días hábiles</b> · de ' + fmtLargo(ini) + ' a ' + fmtLargo(fin) + '<br>Reintegro: <b>' + fmtLargo(reintegroDe(fin)) + '</b>' + (avisos.length ? '<br>⚠️ ' + esc(avisos.join(' ')) : '');
+    } else {
+      info.className = 'est-info' + (avisos.length ? ' warn' : '');
+      info.innerHTML = avisos.length ? '⚠️ ' + esc(avisos.join(' ')) : 'Cargá los días hábiles (o la fecha de fin).';
+    }
+  }
+
   function buscarPersonalEstimado() {
     var q = norm(str(document.getElementById('estBusqueda').value));
     var listEl = document.getElementById('estSuggest');
     if (q.length < 2) { listEl.innerHTML = ''; listEl.classList.remove('show'); return; }
-    var matches = personalTiro.filter(p => norm(p.lp).indexOf(q)!==-1 || norm(p.apellido).indexOf(q)!==-1 || norm(p.nombres).indexOf(q)!==-1).slice(0,10);
+    var matches = personalTiro.filter(function(p) { return norm(p.lp).indexOf(q)!==-1 || norm(p.apellido).indexOf(q)!==-1 || norm(p.nombres).indexOf(q)!==-1; }).slice(0,10);
     _personalResultados = matches;
     listEl.innerHTML = matches.length
-      ? matches.map((p,i) => `<div class="autocomplete-item" onmousedown="elegirPersonaEstimado(${i})"><b>${esc(p.apellido)}, ${esc(p.nombres)}</b><small>LP ${esc(p.lp)} — ${esc(p.grado)}</small></div>`).join('')
+      ? matches.map(function(p,i) { return '<div class="autocomplete-item" onmousedown="elegirPersonaEstimado(' + i + ')"><b>' + esc(p.apellido) + ', ' + esc(p.nombres) + '</b><small>LP ' + esc(p.lp) + ' — ' + esc(p.grado) + '</small></div>'; }).join('')
       : '<div class="autocomplete-empty">Sin coincidencias en Personal Tiro</div>';
     listEl.classList.add('show');
   }
@@ -1715,27 +2088,22 @@
 
   async function guardarEstimado() {
     var nombre = str(document.getElementById('fNombre').value);
-    var fi = ddmmyyyyAiso(document.getElementById('fIni').value);
-    var ff = ddmmyyyyAiso(document.getElementById('fFin').value);
-    if (!nombre || !fi || !ff) { alert('Nombre, fecha inicio y fecha fin son obligatorios (fechas en formato dd/mm/aaaa).'); return; }
-
+    var fi = document.getElementById('fIni').value, ff = document.getElementById('fFin').value;
+    var id = document.getElementById('fId').value;
+    if (!nombre || !fi || !ff) { alert('Nombre, fecha de inicio y fecha de fin (o días hábiles) son obligatorios.'); return; }
+    if (ff < fi) { alert('La fecha de fin es anterior a la de inicio.'); return; }
     var btn = document.getElementById('btnGuardarEst');
     btn.disabled = true; btn.textContent = '⏳ Guardando…';
     var p = _estPersonaElegida;
-    var payload = {
-      lp: p ? p.lp : '',
-      nombre: nombre,
-      jerarquia: p ? (p.grado||'') : '',
-      dependencia: p ? (p.dependencia||'') : '',
-      fecha_inicio: fi, fecha_fin: ff,
-      nota: str(document.getElementById('fNota').value)
-    };
+    var payload = { nombre: nombre, fecha_inicio: fi, fecha_fin: ff, nota: str(document.getElementById('fNota').value) };
+    if (p) { payload.lp = p.lp; payload.jerarquia = p.grado || ''; payload.dependencia = p.dependencia || ''; }
+    else if (!id) { payload.lp = ''; payload.jerarquia = ''; payload.dependencia = ''; }
     try {
-      var res = await supabaseClient.from('licencias_estimados').insert(payload);
+      var res = id ? await supabaseClient.from('licencias_estimados').update(payload).eq('id', id)
+                   : await supabaseClient.from('licencias_estimados').insert(payload);
       if (res.error) throw res.error;
       cerrarFormEstimado();
       await cargarDatos();
-      if (tabAct === 'gantt') renderGantt();
     } catch (e) {
       alert('Error: ' + (e.message||e));
     } finally {
@@ -1743,9 +2111,76 @@
     }
   }
 
+  // ── Feriados ─────────────────────────────────────────────────
+  function abrirFeriados() { renderFeriados(); document.getElementById('feriadosOverlay').classList.add('open'); }
+  function cerrarFeriados() { document.getElementById('feriadosOverlay').classList.remove('open'); }
+  function cerrarFeriadosSiOverlay(e) { if (e.target === document.getElementById('feriadosOverlay')) cerrarFeriados(); }
+  function renderFeriados() {
+    var año = ganttAño, p = año + '-';
+    document.getElementById('feriadosTitulo').textContent = '🗓 Feriados ' + año;
+    var claves = Object.keys(FERIADOS_BASE).concat(Object.keys(feriadosTabla)).filter(function(k, i, a) { return k.indexOf(p) === 0 && a.indexOf(k) === i; }).sort();
+    document.getElementById('feriadosLista').innerHTML = claves.length ? claves.map(function(k) {
+      var f = feriadoInfo(k), d = parseFechaObj(k), enTabla = !!feriadosTabla[k];
+      return '<div class="fer-fila"><span class="f-fecha">' + DIAS_ES[d.getDay()] + ' ' + isoAddmmyyyy(k).slice(0,5) + '</span>' +
+        '<span class="f-nombre">' + esc(f.nombre) + (FERIADOS_BASE[k] ? ' <span class="f-base">(base)</span>' : '') + '</span>' +
+        '<label style="font-size:0.75rem;white-space:nowrap;"><input type="checkbox" ' + (f.descuenta ? 'checked' : '') + ' onchange="toggleDescuenta(\'' + k + '\', this.checked)"> descuenta</label>' +
+        (enTabla && !FERIADOS_BASE[k] ? '<button class="btn-danger" style="padding:2px 8px;font-size:0.7rem;" onclick="borrarFeriado(\'' + k + '\')">🗑</button>' : '') + '</div>';
+    }).join('') : '<div style="color:var(--gris);font-size:0.85rem;padding:0.5rem 0;">No hay feriados cargados para ' + año + '. Agregalos abajo.</div>';
+    document.getElementById('feriadosNota').style.display = feriadosTablaOk ? 'none' : '';
+    document.getElementById('feriadosNota').className = 'est-info warn';
+    document.getElementById('feriadosNota').textContent = feriadosTablaOk ? '' : '⚠️ Para poder guardar cambios corré primero licencias_feriados_schema.sql en Supabase. Mientras tanto se usan los feriados base 2027 del sistema.';
+  }
+  async function guardarFeriado(fecha, nombre, descuenta) {
+    var res = await supabaseClient.from('licencias_feriados').upsert({ fecha: fecha, nombre: nombre, descuenta: descuenta });
+    if (res.error) { alert('No se pudo guardar el feriado: ' + res.error.message + '\n¿Corriste licencias_feriados_schema.sql?'); return false; }
+    await cargarFeriados(); renderFeriados(); renderGantt();
+    return true;
+  }
+  function toggleDescuenta(iso, valor) { var f = feriadoInfo(iso); guardarFeriado(iso, f ? f.nombre : '', valor); }
+  async function agregarFeriado() {
+    var fecha = document.getElementById('ferFecha').value, nombre = str(document.getElementById('ferNombre').value);
+    if (!fecha || !nombre) { alert('Poné la fecha y el nombre del feriado.'); return; }
+    if (await guardarFeriado(fecha, nombre, true)) { document.getElementById('ferFecha').value = ''; document.getElementById('ferNombre').value = ''; }
+  }
+  async function borrarFeriado(iso) {
+    if (!confirm('¿Sacar este feriado de la lista?')) return;
+    var res = await supabaseClient.from('licencias_feriados').delete().eq('fecha', iso);
+    if (res.error) { alert('Error: ' + res.error.message); return; }
+    await cargarFeriados(); renderFeriados(); renderGantt();
+  }
+
+  // ── Exportar a Excel ─────────────────────────────────────────
+  async function exportarProyeccionExcel() {
+    if (!_plan) return;
+    if (typeof ExcelJS === 'undefined') { alert('No se pudo cargar el generador de Excel (ExcelJS). Revisá la conexión.'); return; }
+    var wb = new ExcelJS.Workbook();
+    var ws = wb.addWorksheet('Proyección ' + _plan.año);
+    ws.columns = [
+      { header: 'Personal', width: 34 }, { header: 'LP', width: 10 }, { header: 'Tipo', width: 11 },
+      { header: 'Inicio', width: 15 }, { header: 'Fin', width: 15 }, { header: 'Días hábiles', width: 13 },
+      { header: 'Reintegro', width: 15 }, { header: 'Nota', width: 40 }
+    ];
+    _plan.filas.forEach(function(r) {
+      if (!r.items.length) { ws.addRow([r.nombre, r.lp, 'PENDIENTE', '', '', '', '', 'Todavía sin fechas']); return; }
+      r.items.forEach(function(it) {
+        ws.addRow([r.nombre, r.lp, it.tipo === 'real' ? 'Otorgada' : 'Estimada', fmtLargo(it.ini), fmtLargo(it.fin), it.habiles, fmtLargo(it.reint), it.nota]);
+      });
+    });
+    var h = ws.getRow(1);
+    h.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    h.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1A3A6B' } };
+    ws.views = [{ state: 'frozen', ySplit: 1 }];
+    ws.eachRow(function(row, n) { if (n > 1 && row.getCell(3).value === 'PENDIENTE') row.eachCell(function(c) { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF3C7' } }; }); });
+    var buf = await wb.xlsx.writeBuffer();
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.download = 'Proyeccion_Licencias_' + _plan.año + '.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
   // Cerrar con Escape
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { cerrarModal(); cerrarDetalle(); cerrarFormEstimado(); cerrarRevisar(); }
+    if (e.key === 'Escape') { cerrarModal(); cerrarDetalle(); cerrarFormEstimado(); cerrarFeriados(); cerrarRevisar(); }
   });
 
   initAuth();
