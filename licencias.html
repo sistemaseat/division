@@ -922,18 +922,22 @@
         <div class="form-group"><label>Período</label><input type="text" id="rPeriodo"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Fecha inicio (dd/mm/aaaa)</label><input type="text" id="rIni"></div>
-        <div class="form-group"><label>Fecha fin (dd/mm/aaaa)</label><input type="text" id="rFin"></div>
+        <div class="form-group"><label>Fecha inicio (dd/mm/aaaa)</label><input type="text" id="rIni" placeholder="dd/mm/aaaa" oninput="rCalc('ini')"></div>
+        <div class="form-group"><label>Días hábiles</label><input type="number" id="rDias" min="1" max="120" placeholder="Ej: 15" oninput="rCalc('dias')"></div>
       </div>
       <div class="form-row">
+        <div class="form-group"><label>Fecha fin (dd/mm/aaaa)</label><input type="text" id="rFin" placeholder="dd/mm/aaaa" oninput="rCalc('fin')"></div>
         <div class="form-group"><label>Reintegro (dd/mm/aaaa)</label><input type="text" id="rReintegro"></div>
-        <div class="form-group"><label>Saldo</label><input type="text" id="rSaldo"></div>
       </div>
+      <div class="est-info" id="rInfo" style="display:none;"></div>
       <div class="form-row">
         <div class="form-group"><label>Usufructuados</label><input type="text" id="rUsuf"></div>
         <div class="form-group"><label>Pend. Otorgamiento</label><input type="text" id="rPend"></div>
       </div>
-      <div class="form-group"><label>Solicitados</label><input type="text" id="rSolic"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Solicitados</label><input type="text" id="rSolic"></div>
+        <div class="form-group"><label>Saldo</label><input type="text" id="rSaldo"></div>
+      </div>
     </div>
     <div class="form-footer">
       <button class="btn-secondary" onclick="cerrarRevisar()">Cancelar</button>
@@ -1342,9 +1346,44 @@
     document.getElementById('rPend').value     = datos.pendOtorg || '0';
     document.getElementById('rSolic').value    = datos.solicitados || '0';
 
+    document.getElementById('rDias').value = '';
+    _rModo = (datos.fechaFin ? 'fin' : 'dias');
+    rCalc('init');
     document.getElementById('btnGuardarRevisar').disabled = false;
     document.getElementById('btnGuardarRevisar').textContent = '💾 Guardar licencia';
     document.getElementById('revisarOverlay').classList.add('open');
+  }
+  // Licencia real: con el inicio y los días hábiles calcula el fin y el reintegro
+  // (el primer día hábil después de terminar); si se carga el fin, cuenta los días.
+  var _rModo = 'dias';
+  function rCalc(origen) {
+    var info = document.getElementById('rInfo');
+    var ini = parseFechaObj(ddmmyyyyAiso(document.getElementById('rIni').value));
+    if (origen === 'fin') _rModo = 'fin'; else if (origen === 'dias') _rModo = 'dias';
+    if (!ini) { info.style.display = 'none'; return; }
+    var fmt = function(d) { return isoAddmmyyyy(isoDate(d)); };
+    var fin = null, n = 0;
+    if (origen === 'init') {
+      fin = parseFechaObj(ddmmyyyyAiso(document.getElementById('rFin').value));
+      if (fin && fin >= ini) { n = contarHabiles(ini, fin); document.getElementById('rDias').value = n; }
+      else fin = null;
+    } else if (_rModo === 'dias') {
+      n = parseInt(document.getElementById('rDias').value, 10);
+      if (n > 0) { fin = finPorDias(ini, n); if (fin) document.getElementById('rFin').value = fmt(fin); }
+    } else {
+      fin = parseFechaObj(ddmmyyyyAiso(document.getElementById('rFin').value));
+      if (fin && fin >= ini) { n = contarHabiles(ini, fin); document.getElementById('rDias').value = n; }
+      else fin = null;
+    }
+    if (fin && origen !== 'init') document.getElementById('rReintegro').value = fmt(reintegroDe(fin));
+    var aviso = esHabil(ini) ? '' : '<br>⚠️ El inicio cae en fin de semana o feriado: los días se cuentan desde el próximo día hábil.';
+    if (fin) {
+      info.className = 'est-info' + (aviso ? ' warn' : '');
+      info.innerHTML = '<b>' + n + ' días hábiles</b> · de ' + fmtLargo(ini) + ' a ' + fmtLargo(fin) + '<br>Vuelve a trabajar: <b>' + fmtLargo(reintegroDe(fin)) + '</b>' + aviso;
+      info.style.display = '';
+    } else {
+      info.style.display = 'none';
+    }
   }
   function cerrarRevisar() { document.getElementById('revisarOverlay').classList.remove('open'); }
   function cerrarRevisarSiOverlay(e) { if (e.target === document.getElementById('revisarOverlay')) cerrarRevisar(); }
