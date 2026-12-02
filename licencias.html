@@ -446,6 +446,92 @@
     }
     .gantt-empty { text-align: center; padding: 3.5rem 1rem; color: var(--gris); }
 
+    /* ── PROYECCIÓN: cronograma tipo plantilla Excel ── */
+    .gantt-legend .legend-dot.estimado { background:#ed7d31; border:none; }
+    .gantt-legend .legend-dot.otorgada { background:#5b9bd5; }
+    .gantt-legend .legend-dot.pasada   { background:#a6a6a6; }
+    .gantt-legend .legend-dot.feriado  { background:#fca5a5; width:12px; height:12px; border-radius:3px; }
+    .proy-select { padding:0.4rem 0.6rem; border:1px solid var(--borde); border-radius:8px; font-size:0.8rem; background:white; color:var(--texto); font-weight:600; }
+    .nav-badge { display:inline-block; min-width:18px; padding:0 5px; margin-left:5px; background:#ef4444; color:white; border-radius:10px; font-size:0.68rem; font-weight:800; line-height:18px; text-align:center; }
+    .proy-alertas { background:white; border:1px solid var(--borde); border-radius:10px; margin-bottom:0.9rem; box-shadow:0 1px 4px rgba(0,0,0,0.05); overflow:hidden; }
+    .proy-alertas.ok { padding:0.6rem 0.9rem; color:#166534; background:#f0fdf4; border-color:#bbf7d0; font-size:0.82rem; font-weight:700; }
+    .proy-alertas summary { padding:0.6rem 0.9rem; font-size:0.84rem; font-weight:800; color:var(--azul); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; }
+    .al-umbral { font-size:0.72rem; font-weight:600; color:var(--gris); }
+    .al-umbral input { width:46px; padding:2px 4px; border:1px solid var(--borde); border-radius:5px; font-size:0.78rem; }
+    .al-fila { display:flex; align-items:flex-start; gap:0.5rem; padding:0.5rem 0.9rem; border-top:1px solid var(--fondo); font-size:0.8rem; border-left:4px solid transparent; }
+    .al-fila.rojo { border-left-color:#dc2626; background:#fef2f2; }
+    .al-fila.amarillo { border-left-color:#d97706; background:#fffbeb; }
+    .al-fila.azul { border-left-color:#2563a8; background:#f8fbff; }
+    .al-fila:hover { filter:brightness(0.98); }
+    .al-txt { flex:1; line-height:1.4; }
+    .al-btn { padding:2px 9px !important; font-size:0.72rem !important; white-space:nowrap; }
+
+    .pg-scroll { background:white; border:1px solid var(--borde); border-radius:10px; overflow:auto; max-height:78vh; box-shadow:0 1px 5px rgba(0,0,0,0.07); }
+    .pg-inner { position:relative; }
+    .pg-head { display:flex; position:sticky; top:0; z-index:8; background:#d9d9d9; }
+    .pg-hleft { position:sticky; left:0; z-index:9; display:flex; background:#d9d9d9; height:72px; border-right:2px solid #7f7f7f; }
+    .pg-lc { display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.62rem; font-weight:800; color:#262626; border-right:1px solid #fff; padding:0 3px; line-height:1.15; }
+    .pg-hright { flex-shrink:0; }
+    .pg-hrow { display:flex; height:18px; }
+    .pg-hc { flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.62rem; font-weight:800; border-right:1px solid rgba(255,255,255,0.55); overflow:hidden; white-space:nowrap; letter-spacing:0.03em; }
+    .pg-hl { font-size:0.6rem; color:#262626; }
+    .pg-hn { font-size:0.52rem; font-weight:600; color:#595959; background:#fff; }
+    .pg-hl.hoy, .pg-hn.hoy { outline:2px solid #ef4444; outline-offset:-2px; z-index:2; }
+    .pg-body { position:relative; }
+    .pg-over { position:absolute; top:0; bottom:0; pointer-events:none; z-index:1; }
+    .pg-strip { position:absolute; top:0; bottom:0; }
+    .pg-strip.pg-hoy { background:rgba(239,68,68,0.10); border-left:2px solid #ef4444; border-right:2px solid #ef4444; }
+    .pg-row { display:flex; height:22px; border-bottom:1px solid #e5e7eb; background:white; }
+    .pg-row:hover .pg-r { background-color:rgba(37,99,168,0.05); }
+    .pg-grupo { background:#d9d9d9; border-bottom:1px solid #bfbfbf; }
+    .pg-sum { background:#f2f2f2; border-bottom:2px solid #bfbfbf; }
+    .pg-l { position:sticky; left:0; z-index:5; display:flex; flex-shrink:0; border-right:2px solid #7f7f7f; background:white; }
+    .pg-l.pg-gl { background:#d9d9d9; }
+    .pg-l.pg-sumL { background:#f2f2f2; }
+    .pg-lc2 { flex-shrink:0; display:flex; align-items:center; padding:0 5px; font-size:0.68rem; border-right:1px solid #e5e7eb; overflow:hidden; white-space:nowrap; color:#262626; }
+    .pg-c-n, .pg-c-i, .pg-c-f, .pg-c-d, .pg-c-a { justify-content:center; }
+    .pg-c-n { font-size:0.62rem; color:#595959; }
+    .pg-gl .pg-lc2 { font-weight:700; border-right-color:#bfbfbf; }
+    .pg-tl .pg-c-t { padding-left:16px; }
+    .pg-nom { overflow:hidden; text-overflow:ellipsis; flex:1; }
+    .pg-nom.pend { color:#b45309; }
+    .pg-add { margin-left:4px; width:18px; height:18px; border-radius:50%; border:1px solid #7f7f7f; background:white; cursor:pointer; font-size:0.72rem; line-height:1; color:#1a3a6b; flex-shrink:0; }
+    .pg-add:hover { background:#1a3a6b; color:white; }
+    .pg-sinf { font-size:0.58rem; font-weight:800; color:#b45309; }
+    .pg-tr { cursor:pointer; }
+    .pg-tr.est { color:#c55a11; font-weight:600; }
+    .pg-tr.real { color:#2e75b6; font-weight:600; }
+    .pg-tr:hover { text-decoration:underline; }
+    .pg-r { position:relative; flex-shrink:0; background-image:linear-gradient(to right, transparent calc(100% - 1px), #e5e7eb 0), linear-gradient(to right, transparent calc(100% - 1px), #a3a3a3 0); background-size:var(--cw) 100%, calc(var(--cw) * 5) 100%; }
+    .pg-grupo .pg-r, .pg-sum .pg-r { background-image:none; }
+    .pg-bar { position:absolute; top:3px; height:16px; border-radius:2px; z-index:3; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.6rem; font-weight:800; color:white; overflow:hidden; white-space:nowrap; }
+    .pg-bar.est { background:#ed7d31; }
+    .pg-bar.real { background:#5b9bd5; }
+    .pg-bar.pasada { background:#a6a6a6 !important; }
+    .pg-bar.dup { opacity:0.4; }
+    .pg-bar:hover { filter:brightness(1.12); box-shadow:0 1px 5px rgba(0,0,0,0.35); }
+    .pg-cnt { position:absolute; top:2px; height:18px; z-index:2; display:flex; align-items:center; justify-content:center; font-size:0.62rem; font-weight:800; }
+    .pg-flash .pg-l, .pg-flash { box-shadow:inset 0 0 0 2px #f59e0b; }
+    .pg-nota { font-size:0.62rem; }
+
+    /* ── feriados (modal) ── */
+    .fer-nav { display:flex; align-items:center; gap:0.6rem; margin-bottom:0.7rem; flex-wrap:wrap; }
+    .fer-nav button { background:white; border:1px solid var(--borde); border-radius:6px; width:28px; height:28px; cursor:pointer; color:var(--azul); font-weight:800; }
+    .fer-nav b { font-size:1.1rem; color:var(--azul); min-width:48px; text-align:center; }
+    #ferResumen { font-size:0.76rem; color:var(--gris); }
+    .fer-cab { display:flex; gap:0.5rem; padding:0.25rem 0; font-size:0.66rem; font-weight:800; color:var(--gris); text-transform:uppercase; letter-spacing:0.03em; border-bottom:2px solid var(--borde); }
+    .fer-fila { display:flex; align-items:center; gap:0.5rem; padding:0.28rem 0; border-bottom:1px solid var(--fondo); font-size:0.8rem; }
+    .fer-fila input[type=text], .fer-fila input[type=date], .fer-fila select, .fer-add input, .fer-add select { padding:0.32rem 0.45rem; border:1px solid var(--borde); border-radius:6px; font-size:0.78rem; font-family:inherit; }
+    .fer-fila input[type=text].f-nombre { flex:1; min-width:0; }
+    .fer-fila .f-nombre { flex:1; }
+    .fer-fila .f-fecha { width:158px; display:flex; align-items:center; gap:4px; font-weight:700; color:var(--azul); flex-shrink:0; }
+    .fer-fila .f-fecha input { width:124px; }
+    .f-dia { display:inline-block; width:26px; text-align:center; font-size:0.68rem; color:var(--gris); }
+    .f-dia.fin { color:#b45309; font-weight:800; }
+    .fer-add { display:flex; gap:0.4rem; margin-top:0.8rem; flex-wrap:wrap; align-items:center; }
+    .fer-add input[type=text] { flex:1; min-width:140px; }
+    #ferPie { margin-top:0.6rem; }
+
     /* ── PROYECCIÓN (rediseño) ── */
     .legend-dot.otorgada { background: linear-gradient(135deg,#2563a8,#1a3a6b); }
     .legend-dot.feriado  { background: #fca5a5; width: 3px; height: 14px; border-radius: 2px; }
@@ -622,7 +708,7 @@
   <button class="nav-tab active" onclick="setTab('ultima', this)">🏅 Última Licencia</button>
   <button class="nav-tab" onclick="setTab('historial', this)">📋 Historial</button>
   <button class="nav-tab" onclick="setTab('personal', this)">👤 Consulta de Personal</button>
-  <button class="nav-tab" onclick="setTab('gantt', this)">📅 Proyección</button>
+  <button class="nav-tab" onclick="setTab('gantt', this)">📅 Proyección<span class="nav-badge" id="proyBadge" style="display:none"></span></button>
 </nav>
 
 <main>
@@ -772,12 +858,15 @@
       </div>
       <div class="proy-filtros" id="proyFiltros"></div>
       <div class="proy-acciones">
+        <select class="proy-select" id="proyVista" onchange="setProyVista(this.value)" title="Período que se muestra"><option value="año">Año completo</option><option value="q1">Trimestre 1</option><option value="q2">Trimestre 2</option><option value="q3">Trimestre 3</option><option value="q4">Trimestre 4</option><option value="m0">Enero</option><option value="m1">Febrero</option><option value="m2">Marzo</option><option value="m3">Abril</option><option value="m4">Mayo</option><option value="m5">Junio</option><option value="m6">Julio</option><option value="m7">Agosto</option><option value="m8">Septiembre</option><option value="m9">Octubre</option><option value="m10">Noviembre</option><option value="m11">Diciembre</option></select>
+        <button class="btn-secondary" onclick="toggleProyCompacto()" title="Mostrar u ocultar las columnas de fechas">↔ Columnas</button>
         <button class="btn-secondary" onclick="exportarProyeccionExcel()">⬇️ Excel</button>
         <button class="btn-secondary" onclick="abrirFeriados()">🗓 Feriados</button>
         <button class="btn-agregar-est" onclick="abrirFormEstimado()">＋ Agregar estimado</button>
       </div>
     </div>
     <div id="proyAviso"></div>
+    <div id="proyAlertas"></div>
     <div class="proy-stats" id="proyStats"></div>
     <div id="proyPendientes"></div>
     <div class="gantt-legend" style="margin-bottom:0.9rem; flex-wrap:wrap;">
@@ -880,22 +969,25 @@
   </div>
 </div>
 
-<!-- FERIADOS (los que se descuentan al contar días hábiles) -->
+<!-- FERIADOS Y PUENTES (se descuentan al contar días hábiles) -->
 <div class="form-overlay" id="feriadosOverlay" onclick="cerrarFeriadosSiOverlay(event)">
-  <div class="form-box" style="max-width:560px;">
+  <div class="form-box" style="max-width:780px;">
     <div class="form-header">
-      <h3 id="feriadosTitulo">🗓 Feriados</h3>
+      <h3>🗓 Feriados y puentes</h3>
       <button class="modal-close" onclick="cerrarFeriados()">✕</button>
     </div>
     <div class="form-body">
-      <div class="est-info" style="margin-bottom:0.8rem;">Los días marcados con ✔ no cuentan como hábiles. Si el Gobierno decreta un puente o cambia un traslado, agregalo acá y todos los cálculos se actualizan.</div>
+      <div class="fer-nav"><button onclick="ferAñoMover(-1)">◀</button><b id="ferAñoLabel"></b><button onclick="ferAñoMover(1)">▶</button><span id="ferResumen"></span></div>
+      <div class="est-info" id="feriadosNota" style="display:none;"></div>
       <div id="feriadosLista"></div>
-      <div class="fer-add">
+      <div class="fer-add" id="ferAdd">
         <input type="date" id="ferFecha">
         <input type="text" id="ferNombre" placeholder="Nombre (ej: Puente turístico)">
+        <select id="ferTipo"><option value="feriado">Feriado</option><option value="puente">Puente turístico</option><option value="no_laborable">Día no laborable</option><option value="otro">Otro</option></select>
         <button class="btn-primary" onclick="agregarFeriado()">＋ Agregar</button>
       </div>
-      <div class="est-info" id="feriadosNota" style="margin-top:0.6rem;"></div>
+      <div id="ferPie"></div>
+      <div class="est-info" style="margin-top:0.8rem;">Cambiá la fecha para <b>correr</b> un feriado (por ejemplo, un traslado). "Descuenta" tildado = ese día no cuenta como hábil; un día no laborable viene destildado. Cualquier cambio recalcula todo al instante.</div>
     </div>
     <div class="form-footer"><button class="btn-secondary" onclick="cerrarFeriados()">Cerrar</button></div>
   </div>
@@ -1089,7 +1181,7 @@
       if (!res.data) { mostrarPantalla('denegado', session.user.email); return; }
       mostrarPantalla('app', session.user.email);
       window.SOLO_LECTURA = (res.data.rol === 'visual');
-      if (window.SOLO_LECTURA) aplicarModoSoloLectura(['adjuntarPdfExistente', 'borrarEstimado', 'confirmarEliminarLicencia', 'confirmarGuardarLicencia', 'guardarEstimado', 'importarPdfsHistoricos', 'abrirFormEstimado', 'editarEstimado', 'cargarFechasDe', 'agregarFeriado', 'borrarFeriado', 'toggleDescuenta', 'emparejarManualmente']);
+      if (window.SOLO_LECTURA) aplicarModoSoloLectura(['adjuntarPdfExistente', 'borrarEstimado', 'confirmarEliminarLicencia', 'confirmarGuardarLicencia', 'guardarEstimado', 'importarPdfsHistoricos', 'abrirFormEstimado', 'editarEstimado', 'cargarFechasDe', 'agregarFeriado', 'borrarFeriado', 'moverFeriado', 'editarFeriado', 'guardarBaseFeriados', 'restaurarBaseFeriados', 'emparejarManualmente']);
       await cargarDatos();
     } finally {
       _sesionEnCurso = false;
@@ -1204,6 +1296,7 @@
       unirDatos();
       document.getElementById('statusBar').classList.remove('show');
       renderizar();
+      actualizarBadgeProy();
     } catch (e) {
       console.error(e);
       mostrarStatus('error', '⚠️ Error al cargar los datos: ' + (e.message || e));
@@ -1739,44 +1832,68 @@
   function pct(dia, total) { return (dia/total*100).toFixed(4)+'%'; }
 
   // ============================================================
-  // PROYECCIÓN — equipo completo, días hábiles, pendientes y cobertura
+  // PROYECCIÓN — cronograma del equipo (días hábiles), alertas, feriados
   // ============================================================
   // Feriados nacionales 2027 (Ley 27.399; verificados contra dos fuentes).
-  // [nombre, descuenta]. Jueves Santo es "día no laborable" (no feriado):
-  // por defecto NO se descuenta — así lo cuenta la planilla de la
-  // proyección 2027. Todo se puede cambiar/agregar desde "🗓 Feriados"
-  // (tabla licencias_feriados, ver licencias_feriados_schema.sql).
+  // [nombre, tipo, descuenta]. Son la base del sistema: si el año ya está
+  // guardado en la tabla licencias_feriados (SQL), manda la tabla (se puede
+  // editar, mover, agregar puentes o borrar desde "🗓 Feriados"). Jueves
+  // Santo es "día no laborable": NO se descuenta, así lo cuenta la planilla.
   var FERIADOS_BASE = {
-    '2027-01-01': ['Año Nuevo', 1],
-    '2027-02-08': ['Carnaval', 1],
-    '2027-02-09': ['Carnaval', 1],
-    '2027-03-24': ['Día Nacional de la Memoria', 1],
-    '2027-03-25': ['Jueves Santo (día no laborable)', 0],
-    '2027-03-26': ['Viernes Santo', 1],
-    '2027-04-02': ['Día del Veterano y Caídos en Malvinas', 1],
-    '2027-05-01': ['Día del Trabajador', 1],
-    '2027-05-25': ['Revolución de Mayo', 1],
-    '2027-06-20': ['Paso a la Inmortalidad de Belgrano', 1],
-    '2027-06-21': ['Paso a la Inmortalidad de Güemes (trasladado)', 1],
-    '2027-07-09': ['Día de la Independencia', 1],
-    '2027-08-16': ['Paso a la Inmortalidad de San Martín (trasladado)', 1],
-    '2027-10-11': ['Respeto a la Diversidad Cultural (trasladado)', 1],
-    '2027-11-20': ['Día de la Soberanía Nacional', 1],
-    '2027-12-08': ['Inmaculada Concepción', 1],
-    '2027-12-25': ['Navidad', 1]
+    '2027-01-01': ['Año Nuevo', 'feriado', 1],
+    '2027-02-08': ['Carnaval', 'feriado', 1],
+    '2027-02-09': ['Carnaval', 'feriado', 1],
+    '2027-03-24': ['Día Nacional de la Memoria', 'feriado', 1],
+    '2027-03-25': ['Jueves Santo (día no laborable)', 'no_laborable', 0],
+    '2027-03-26': ['Viernes Santo', 'feriado', 1],
+    '2027-04-02': ['Día del Veterano y Caídos en Malvinas', 'feriado', 1],
+    '2027-05-01': ['Día del Trabajador', 'feriado', 1],
+    '2027-05-25': ['Revolución de Mayo', 'feriado', 1],
+    '2027-06-20': ['Paso a la Inmortalidad de Belgrano', 'feriado', 1],
+    '2027-06-21': ['Paso a la Inmortalidad de Güemes (trasladado)', 'feriado', 1],
+    '2027-07-09': ['Día de la Independencia', 'feriado', 1],
+    '2027-08-16': ['Paso a la Inmortalidad de San Martín (trasladado)', 'feriado', 1],
+    '2027-10-11': ['Respeto a la Diversidad Cultural (trasladado)', 'feriado', 1],
+    '2027-11-20': ['Día de la Soberanía Nacional', 'feriado', 1],
+    '2027-12-08': ['Inmaculada Concepción', 'feriado', 1],
+    '2027-12-25': ['Navidad', 'feriado', 1]
   };
-  var feriadosTabla = {};       // iso -> {nombre, descuenta}  (lo que hay en la tabla licencias_feriados)
+  var TIPOS_FER = { feriado: 'Feriado', puente: 'Puente turístico', no_laborable: 'Día no laborable', otro: 'Otro' };
+  var feriadosTabla = {};        // iso -> {nombre, tipo, descuenta}  (tabla licencias_feriados)
+  var feriadosAñosTabla = {};    // año -> true si ese año ya está guardado en la tabla
   var feriadosTablaOk = true;
-  var proyFiltro = 'todos';     // todos | con | pend
-  var _plan = null;             // último plan armado (lo usa el Excel)
+  var proyFiltro = 'todos';      // todos | con | pend
+  var proyVista = 'año';         // año | q1..q4 | m0..m11
+  var proyCompacto = false;
+  var proyUmbral = 4;            // alerta si hay >= N personas fuera el mismo día
+  try { var _u = parseInt(localStorage.getItem('proyUmbral'), 10); if (_u > 0) proyUmbral = _u; } catch (e) {}
+  var _plan = null;              // último plan armado (lo usa el Excel)
   var _estPersonaElegida = null, _estModo = 'dias';
+  var _pgAñoPrev = null, _pgVistaPrev = null;
+  var ferAño = null;
   var DIAS_ES = ['dom','lun','mar','mié','jue','vie','sáb'];
+  var MESES_LARGO = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 
   function feriadoInfo(iso) {
-    if (feriadosTabla[iso]) return feriadosTabla[iso];
+    var y = iso.slice(0, 4);
+    if (feriadosAñosTabla[y]) return feriadosTabla[iso] || null;      // el año guardado en la base manda
     var b = FERIADOS_BASE[iso];
-    return b ? { nombre: b[0], descuenta: !!b[1] } : null;
+    return b ? { nombre: b[0], tipo: b[1], descuenta: !!b[2] } : null;
   }
+  function baseDelAño(año) {
+    var p = String(año) + '-';
+    return Object.keys(FERIADOS_BASE).filter(function(k) { return k.indexOf(p) === 0; }).sort()
+      .map(function(k) { var b = FERIADOS_BASE[k]; return { iso: k, nombre: b[0], tipo: b[1], descuenta: !!b[2] }; });
+  }
+  function feriadosDelAño(año) {
+    var p = String(año) + '-';
+    if (feriadosAñosTabla[String(año)])
+      return Object.keys(feriadosTabla).filter(function(k) { return k.indexOf(p) === 0; }).sort()
+        .map(function(k) { var f = feriadosTabla[k]; return { iso: k, nombre: f.nombre, tipo: f.tipo, descuenta: f.descuenta }; });
+    return baseDelAño(año);
+  }
+  function añoTieneFeriados(año) { return feriadosDelAño(año).length > 0; }
+
   function esHabil(d) {
     var w = d.getDay();
     if (w === 0 || w === 6) return false;
@@ -1804,17 +1921,17 @@
     return d;
   }
   function fmtLargo(d) { return d ? DIAS_ES[d.getDay()] + ' ' + isoAddmmyyyy(isoDate(d)) : '—'; }
-  function añoTieneFeriados(año) {
-    var p = String(año) + '-';
-    return Object.keys(FERIADOS_BASE).concat(Object.keys(feriadosTabla)).some(function(k) { return k.indexOf(p) === 0; });
-  }
 
   async function cargarFeriados() {
     try {
       var r = await supabaseClient.from('licencias_feriados').select('*');
       if (r.error) throw r.error;
-      feriadosTabla = {};
-      (r.data || []).forEach(function(f) { feriadosTabla[String(f.fecha).slice(0,10)] = { nombre: f.nombre || '', descuenta: f.descuenta !== false }; });
+      feriadosTabla = {}; feriadosAñosTabla = {};
+      (r.data || []).forEach(function(f) {
+        var k = String(f.fecha).slice(0, 10);
+        feriadosTabla[k] = { nombre: f.nombre || '', tipo: f.tipo || 'feriado', descuenta: f.descuenta !== false };
+        feriadosAñosTabla[k.slice(0, 4)] = true;
+      });
       feriadosTablaOk = true;
     } catch (e) {
       feriadosTablaOk = false;   // la tabla todavía no existe: se usan los feriados base del código
@@ -1870,6 +1987,7 @@
         it.habiles = contarHabiles(it.ini, it.fin);
         it.reint = reintegroDe(it.fin);
         it.pasada = it.fin < hoy;
+        it.avance = (hoy < it.ini || !it.habiles) ? 0 : Math.min(100, Math.round(contarHabiles(it.ini, hoy < it.fin ? hoy : it.fin) / it.habiles * 100));
         if (it.dup) return;
         var a = it.ini < iniA ? iniA : it.ini, b = it.fin > finA ? finA : it.fin;
         var d = new Date(a);
@@ -1881,31 +1999,178 @@
       r.pend = !r.items.some(function(it) { return !it.dup; });
     });
     filas.sort(function(a,b) { return (a.extra?1:0) - (b.extra?1:0) || a.nombre.localeCompare(b.nombre, 'es'); });
+    filas.forEach(function(r, i) { r.idx = i; });
     return { año: año, filas: filas, cob: cob };
   }
 
   function setProyFiltro(f) { proyFiltro = f; renderGantt(); }
+  function setProyVista(v) { proyVista = v; renderGantt(); }
+  function toggleProyCompacto() { proyCompacto = !proyCompacto; renderGantt(); }
+  function setProyUmbral(v) {
+    var n = parseInt(v, 10); if (!(n > 0)) return;
+    proyUmbral = n; try { localStorage.setItem('proyUmbral', String(n)); } catch (e) {}
+    renderGantt();
+  }
 
+  // ── Columnas del cronograma: solo lunes a viernes, agrupadas por semana y mes ──
+  var PG_MES_HEAD  = ['#1f4e79', '#843c0c', '#595959', '#bf8f00'];
+  var PG_MES_SEM   = ['#2e75b6', '#c55a11', '#7f7f7f', '#e0a800'];
+  var PG_MES_DIA   = ['#bdd7ee', '#f8cbad', '#d9d9d9', '#ffe699'];
+  var PG_MES_TINTE = ['rgba(46,117,182,0.07)', 'rgba(197,90,17,0.07)', 'rgba(127,127,127,0.07)', 'rgba(255,192,0,0.10)'];
+
+  function rangoVista(año) {
+    if (proyVista.charAt(0) === 'q') { var q = parseInt(proyVista.charAt(1), 10) - 1; return [new Date(año, q*3, 1), new Date(año, q*3 + 3, 0)]; }
+    if (proyVista.charAt(0) === 'm') { var m = parseInt(proyVista.slice(1), 10); return [new Date(año, m, 1), new Date(año, m + 1, 0)]; }
+    return [new Date(año, 0, 1), new Date(año, 11, 31)];
+  }
+  function semanaISO(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), dn = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - dn);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+  }
+  function columnasRango(a, b) {
+    var cols = [];
+    for (var d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
+      var w = d.getDay(); if (w === 0 || w === 6) continue;
+      var k = isoDate(d);
+      cols.push({ d: new Date(d), iso: k, w: w, m: d.getMonth(), wk: semanaISO(d), fer: feriadoInfo(k) });
+    }
+    return cols;
+  }
+  function idxBarra(cols, ini, fin) {
+    var i0 = -1, i1 = -1;
+    for (var i = 0; i < cols.length; i++) { if (i0 < 0 && cols[i].d >= ini) i0 = i; if (cols[i].d <= fin) i1 = i; }
+    return (i0 < 0 || i1 < i0) ? null : [i0, i1];
+  }
+  function colorAvance(p) { return p > 0 ? 'rgba(52,168,83,' + (0.18 + 0.62 * p / 100).toFixed(2) + ')' : 'transparent'; }
+  function nombreCorto(r) { return r.persona ? r.persona.apellido : r.nombre; }
+
+  // ── Alertas ────────────────────────────────────────────────────
+  function calcularAlertas(plan) {
+    var A = [], hoy = new Date(); hoy.setHours(0,0,0,0);
+    var filas = plan.filas, año = plan.año;
+    var f2 = function(d) { return isoAddmmyyyy(isoDate(d)).slice(0, 5); };
+
+    // 1) Cobertura: días con demasiada gente fuera
+    var dias = Object.keys(plan.cob).filter(function(k) { return plan.cob[k].length >= proyUmbral; }).sort();
+    if (dias.length) {
+      var grupos = [], g = null;
+      dias.forEach(function(k) {
+        var d = parseFechaObj(k);
+        if (g && (d - g.fin) / 86400000 <= 4) { g.fin = d; g.max = Math.max(g.max, plan.cob[k].length); g.n++; }
+        else { g = { ini: d, fin: d, max: plan.cob[k].length, n: 1 }; grupos.push(g); }
+      });
+      var txt = grupos.slice(0, 5).map(function(x) { return (x.ini.getTime() === x.fin.getTime() ? f2(x.ini) : f2(x.ini) + ' al ' + f2(x.fin)) + ' (hasta ' + x.max + ' fuera)'; }).join(' · ');
+      A.push({ nivel: 'rojo', texto: '<b>' + dias.length + ' días con ' + proyUmbral + ' o más personas fuera:</b> ' + esc(txt) + (grupos.length > 5 ? ' · y ' + (grupos.length - 5) + ' períodos más' : '') });
+    }
+    // 2) Pendientes
+    var pend = filas.filter(function(r) { return r.pend; });
+    if (pend.length) A.push({ nivel: 'amarillo', texto: '<b>' + pend.length + ' personas sin fechas cargadas</b> en ' + año + ': ' + esc(pend.slice(0, 6).map(nombreCorto).join(', ')) + (pend.length > 6 ? '… ' : ' '), accion: 'setProyFiltro(\'pend\')', accionTxt: 'Ver pendientes' });
+    // 3) Misma persona con dos tramos que se pisan
+    filas.forEach(function(r) {
+      var its = r.items.filter(function(it) { return !it.dup; });
+      for (var i = 0; i < its.length; i++) for (var j = i + 1; j < its.length; j++) {
+        if (its[i].ini <= its[j].fin && its[j].ini <= its[i].fin)
+          A.push({ nivel: 'rojo', fila: r.idx, texto: '<b>' + esc(nombreCorto(r)) + ':</b> dos licencias se pisan (' + f2(its[i].ini) + '–' + f2(its[i].fin) + ' y ' + f2(its[j].ini) + '–' + f2(its[j].fin) + ')' });
+      }
+    });
+    // 4) Estimados que arrancan en fin de semana o feriado
+    var noHab = [];
+    filas.forEach(function(r) { r.items.forEach(function(it) { if (it.tipo === 'est' && !it.dup && !esHabil(it.ini)) noHab.push({ r: r, it: it }); }); });
+    if (noHab.length) A.push({ nivel: 'amarillo', fila: noHab[0].r.idx, texto: '<b>' + noHab.length + ' estimado' + (noHab.length > 1 ? 's' : '') + ' arranca' + (noHab.length > 1 ? 'n' : '') + ' en día no hábil</b> (se cuenta desde el próximo hábil): ' + esc(noHab.slice(0, 5).map(function(x) { return nombreCorto(x.r) + ' ' + fmtLargo(x.it.ini).slice(0, 9); }).join(' · ')) + (noHab.length > 5 ? '…' : '') });
+    // 5) Estimados cuya fecha ya pasó
+    var viejos = [], cubiertos = [];
+    filas.forEach(function(r) { r.items.forEach(function(it) {
+      if (it.tipo !== 'est') return;
+      if (it.dup) cubiertos.push(r); else if (it.fin < hoy) viejos.push(r);
+    }); });
+    if (viejos.length) A.push({ nivel: 'amarillo', fila: viejos[0].idx, texto: '<b>' + viejos.length + ' estimado' + (viejos.length > 1 ? 's' : '') + ' con fecha ya pasada</b> y sin licencia real cargada: ' + esc(viejos.slice(0, 6).map(nombreCorto).join(', ')) + '. Cargá la licencia otorgada o borrá el estimado.' });
+    if (cubiertos.length) A.push({ nivel: 'azul', fila: cubiertos[0].idx, texto: '<b>' + cubiertos.length + ' estimado' + (cubiertos.length > 1 ? 's' : '') + ' ya tiene la licencia real:</b> ' + esc(cubiertos.slice(0, 6).map(nombreCorto).join(', ')) + '. Podés borrarlo' + (cubiertos.length > 1 ? 's' : '') + '.' });
+    // 6) Estimados sin persona identificable
+    var sinLp = filas.filter(function(r) { return r.extra; });
+    if (sinLp.length) A.push({ nivel: 'amarillo', fila: sinLp[0].idx, texto: '<b>' + sinLp.length + ' estimado' + (sinLp.length > 1 ? 's' : '') + ' sin persona identificada</b> (apellido repetido o fuera de Personal Tiro): ' + esc(sinLp.slice(0, 6).map(function(r) { return r.nombre; }).join(', ')) + '. Editalo' + (sinLp.length > 1 ? 's' : '') + ' y elegí a la persona.' });
+    // 7) Estimado que supera el saldo registrado
+    filas.forEach(function(r) {
+      var reales = r.items.filter(function(it) { return it.tipo === 'real'; });
+      if (!reales.length) return;
+      var ult = reales.slice().sort(function(a, b) { return b.fin - a.fin; })[0];
+      var saldo = Number(ult.raw.saldo);
+      if (!(saldo >= 0)) return;
+      var proy = 0;
+      r.items.forEach(function(it) { if (it.tipo === 'est' && !it.dup && it.ini > ult.fin) proy += it.habiles; });
+      if (proy > saldo) A.push({ nivel: 'amarillo', fila: r.idx, texto: '<b>' + esc(nombreCorto(r)) + ':</b> proyecta ' + proy + ' días hábiles después de su última licencia, pero el saldo registrado es ' + saldo });
+    });
+    // 8) Feriados del año sin cargar
+    if (!añoTieneFeriados(año)) A.push({ nivel: 'amarillo', texto: '<b>No hay feriados cargados para ' + año + ':</b> los días hábiles solo descuentan sábados y domingos.', accion: 'abrirFeriados()', accionTxt: 'Cargar feriados' });
+    // 9) Hoy / próximos 15 días (solo si el año mostrado incluye hoy)
+    if (hoy.getFullYear() === año) {
+      var fuera = [], pronto = [], lim = new Date(hoy); lim.setDate(lim.getDate() + 15);
+      filas.forEach(function(r) { r.items.forEach(function(it) {
+        if (it.dup) return;
+        if (it.ini <= hoy && it.fin >= hoy) fuera.push(nombreCorto(r) + ' (vuelve ' + fmtLargo(it.reint).slice(0, 9) + ')');
+        else if (it.ini > hoy && it.ini <= lim) pronto.push(nombreCorto(r) + ' ' + f2(it.ini));
+      }); });
+      if (fuera.length) A.push({ nivel: 'azul', texto: '<b>Hoy están de licencia (' + fuera.length + '):</b> ' + esc(fuera.join(' · ')) });
+      if (pronto.length) A.push({ nivel: 'azul', texto: '<b>Salen de licencia en los próximos 15 días (' + pronto.length + '):</b> ' + esc(pronto.join(' · ')) });
+    }
+    var orden = { rojo: 0, amarillo: 1, azul: 2 };
+    A.sort(function(a, b) { return orden[a.nivel] - orden[b.nivel]; });
+    return A;
+  }
+
+  function renderAlertas(plan) {
+    var A = calcularAlertas(plan);
+    var rojas = A.filter(function(a) { return a.nivel === 'rojo'; }).length;
+    var amar = A.filter(function(a) { return a.nivel === 'amarillo'; }).length;
+    var icono = { rojo: '🔴', amarillo: '🟡', azul: 'ℹ️' };
+    var el = document.getElementById('proyAlertas');
+    var head = '🔔 Alertas — ' + (rojas ? rojas + ' crítica' + (rojas > 1 ? 's' : '') + ' · ' : '') + (amar ? amar + ' aviso' + (amar > 1 ? 's' : '') + ' · ' : '') + (A.length - rojas - amar) + ' informativa' + ((A.length - rojas - amar) === 1 ? '' : 's');
+    if (!A.length) { el.innerHTML = '<div class="proy-alertas ok">✅ Sin alertas para ' + plan.año + '.</div>'; return A; }
+    el.innerHTML = '<details class="proy-alertas" ' + (rojas || amar ? 'open' : '') + '><summary>' + head +
+      '<span class="al-umbral" onclick="event.stopPropagation()">Alerta de cobertura desde <input type="number" min="1" max="20" value="' + proyUmbral + '" onchange="setProyUmbral(this.value)"> fuera</span></summary>' +
+      A.map(function(a) {
+        return '<div class="al-fila ' + a.nivel + '"' + (a.fila != null ? ' onclick="irAFila(' + a.fila + ')" style="cursor:pointer"' : '') + '><span class="al-ico">' + icono[a.nivel] + '</span><span class="al-txt">' + a.texto + '</span>' +
+          (a.accion ? '<button class="btn-secondary al-btn" onclick="event.stopPropagation();' + a.accion + '">' + a.accionTxt + '</button>' : '') + '</div>';
+      }).join('') + '</details>';
+    return A;
+  }
+  function actualizarBadgeProy() {
+    var b = document.getElementById('proyBadge'); if (!b) return;
+    try {
+      var A = calcularAlertas(armarPlan(ganttAño));
+      var n = A.filter(function(a) { return a.nivel !== 'azul'; }).length;
+      b.textContent = n || ''; b.style.display = n ? '' : 'none';
+    } catch (e) { b.style.display = 'none'; }
+  }
+  function irAFila(idx) {
+    if (proyFiltro !== 'todos') { proyFiltro = 'todos'; renderGantt(); }
+    var el = document.getElementById('pgf_' + idx);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.add('pg-flash'); setTimeout(function() { el.classList.remove('pg-flash'); }, 1800);
+  }
+
+  // ── Render principal de la pestaña ─────────────────────────────
   function renderGantt() {
-    var año = ganttAño, total = diasEnAño(año);
+    var año = ganttAño;
     document.getElementById('ganttAñoLabel').textContent = año;
+    document.getElementById('proyVista').value = proyVista;
     _ganttItems = {};
     var plan = _plan = armarPlan(año);
     var filas = plan.filas;
     var pendientes = filas.filter(function(r) { return r.pend; });
     var conFechas = filas.filter(function(r) { return !r.pend; });
 
-    // aviso si el año no tiene feriados cargados
-    document.getElementById('proyAviso').innerHTML = añoTieneFeriados(año) ? '' :
-      '<div class="proy-aviso">⚠️ No hay feriados cargados para ' + año + ': por ahora los días hábiles solo descuentan sábados y domingos. Cargalos desde <b>🗓 Feriados</b>.</div>';
+    document.getElementById('proyAviso').innerHTML = '';
+    renderAlertas(plan);
+    actualizarBadgeProy();
 
-    // filtros
     document.getElementById('proyFiltros').innerHTML =
       '<button class="proy-chip' + (proyFiltro==='todos'?' activo':'') + '" onclick="setProyFiltro(\'todos\')">Todos (' + filas.length + ')</button>' +
       '<button class="proy-chip' + (proyFiltro==='con'?' activo':'') + '" onclick="setProyFiltro(\'con\')">Con fechas (' + conFechas.length + ')</button>' +
       '<button class="proy-chip pend' + (proyFiltro==='pend'?' activo':'') + '" onclick="setProyFiltro(\'pend\')">⏳ Pendientes (' + pendientes.length + ')</button>';
 
-    // tarjetas resumen
     var totalDias = filas.reduce(function(s,r) { return s + r.total; }, 0);
     var pico = 0, picoFecha = '';
     Object.keys(plan.cob).forEach(function(k) { if (plan.cob[k].length > pico) { pico = plan.cob[k].length; picoFecha = k; } });
@@ -1916,7 +2181,6 @@
       '<div class="proy-stat"><div class="v">' + totalDias + '</div><div class="l">Días hábiles proyectados</div></div>' +
       '<div class="proy-stat"><div class="v">' + pico + '</div><div class="l">Pico de personas fuera' + (pico ? ' · ' + isoAddmmyyyy(picoFecha).slice(0,5) : '') + '</div></div>';
 
-    // panel de pendientes
     var pp = document.getElementById('proyPendientes');
     if (pendientes.length) {
       pp.innerHTML = '<div class="proy-pend"><h4><span>⏳ Todavía sin fechas en ' + año + ' (' + pendientes.length + ') — tocá un nombre para cargarle la licencia</span>' +
@@ -1926,7 +2190,7 @@
       pp.innerHTML = '<div class="proy-pend" style="background:#f0fdf4;border-color:#bbf7d0;"><h4 style="color:#166534;margin:0;">✅ Todo el personal tiene fechas cargadas para ' + año + '.</h4></div>';
     }
 
-    // gantt
+    // ── cronograma ──
     var visibles = filas.filter(function(r) { return proyFiltro === 'todos' || (proyFiltro === 'pend' ? r.pend : !r.pend); });
     var contenedor = document.getElementById('ganttContenido');
     if (!visibles.length) {
@@ -1934,39 +2198,107 @@
       renderCobertura(plan);
       return;
     }
+    var rg = rangoVista(año), cols = columnasRango(rg[0], rg[1]);
+    var cw = proyVista === 'año' ? 15 : (proyVista.charAt(0) === 'q' ? 24 : 34);
+    var totalW = cols.length * cw;
+    var LC = proyCompacto
+      ? [{ k:'n', w:36, t:'Nº' }, { k:'t', w:190, t:'PERSONAL / LICENCIA' }, { k:'d', w:46, t:'DÍAS' }]
+      : [{ k:'n', w:40, t:'Nº' }, { k:'t', w:226, t:'PERSONAL / LICENCIA' }, { k:'i', w:78, t:'INICIO' }, { k:'f', w:78, t:'FIN' }, { k:'d', w:48, t:'DÍAS HÁB.' }, { k:'a', w:62, t:'AVANCE' }];
+    var leftW = LC.reduce(function(s, c) { return s + c.w; }, 0);
     var hoy = new Date(); hoy.setHours(0,0,0,0);
-    var iniAño = new Date(año,0,1), finAño = new Date(año,11,31,23,59,59);
-    var todayLine = (hoy >= iniAño && hoy <= finAño) ? '<div class="gantt-today-line" style="left:' + pct(diaDelAño(hoy, año), total) + '"><div class="gantt-today-tip">HOY</div></div>' : '';
-    var gridLines = MESES.map(function() { return '<div class="gantt-grid-line"></div>'; }).join('');
-    var monthHeaders = MESES.map(function(m) { return '<div class="gantt-month">' + m + '</div>'; }).join('');
-    var ticks = '';
-    for (var d = new Date(año,0,1); d <= finAño; d.setDate(d.getDate() + 1)) {
-      var fi = feriadoInfo(isoDate(d));
-      if (fi && fi.descuenta && d.getDay() !== 0 && d.getDay() !== 6)
-        ticks += '<div class="gantt-fer" style="left:' + pct(diaDelAño(d, año), total) + '" title="' + esc(isoAddmmyyyy(isoDate(d)).slice(0,5) + ' · ' + fi.nombre) + '"></div>';
+
+    // encabezados: mes / semana / letra / número
+    var hMes = '', hSem = '', hLet = '', hNum = '';
+    for (var i = 0; i < cols.length;) {
+      var j = i; while (j < cols.length && cols[j].m === cols[i].m) j++;
+      var wpx = (j - i) * cw, ci = cols[i].m % 4;
+      hMes += '<div class="pg-hc" style="width:' + wpx + 'px;background:' + PG_MES_HEAD[ci] + ';color:#fff">' + (wpx >= 90 ? MESES_LARGO[cols[i].m] : (wpx >= 36 ? MESES[cols[i].m].toUpperCase() : '')) + '</div>';
+      i = j;
+    }
+    for (var i2 = 0; i2 < cols.length;) {
+      var j2 = i2; while (j2 < cols.length && cols[j2].wk === cols[i2].wk) j2++;
+      var wpx2 = (j2 - i2) * cw, c2 = cols[i2].m % 4;
+      hSem += '<div class="pg-hc" style="width:' + wpx2 + 'px;background:' + PG_MES_SEM[c2] + ';color:#fff">' + (wpx2 >= 66 ? 'SEMANA ' + cols[i2].wk : (wpx2 >= 28 ? 'S' + cols[i2].wk : '')) + '</div>';
+      i2 = j2;
+    }
+    var colHoy = -1;
+    cols.forEach(function(c, ix) { if (colHoy < 0 && c.d >= hoy && c.d.getFullYear() === hoy.getFullYear()) colHoy = ix; });
+    if (hoy < rg[0] || hoy > rg[1]) colHoy = -1;
+    cols.forEach(function(c, ix) {
+      var ci = c.m % 4, fer = c.fer && c.fer.descuenta;
+      hLet += '<div class="pg-hc pg-hl' + (ix === colHoy ? ' hoy' : '') + '" style="width:' + cw + 'px;background:' + (fer ? '#fca5a5' : PG_MES_DIA[ci]) + '">' + ['','L','M','X','J','V'][c.w] + '</div>';
+      hNum += '<div class="pg-hc pg-hn' + (ix === colHoy ? ' hoy' : '') + '" style="width:' + cw + 'px;' + (fer ? 'background:#fee2e2;color:#b91c1c' : '') + '" title="' + esc(isoAddmmyyyy(c.iso) + (c.fer ? ' · ' + c.fer.nombre : '')) + '">' + c.d.getDate() + '</div>';
+    });
+    var hLeft = LC.map(function(c) { return '<div class="pg-lc" style="width:' + c.w + 'px">' + c.t + '</div>'; }).join('');
+
+    // capas de fondo: tinte por mes, feriados, hoy
+    var over = '';
+    for (var a = 0; a < cols.length;) {
+      var b = a; while (b < cols.length && cols[b].m === cols[a].m) b++;
+      over += '<div class="pg-strip" style="left:' + (a*cw) + 'px;width:' + ((b-a)*cw) + 'px;background:' + PG_MES_TINTE[cols[a].m % 4] + '"></div>';
+      a = b;
+    }
+    cols.forEach(function(c, ix) {
+      if (c.fer) over += '<div class="pg-strip" title="' + esc(c.fer.nombre) + '" style="left:' + (ix*cw) + 'px;width:' + cw + 'px;background:' + (c.fer.descuenta ? 'rgba(239,68,68,0.20)' : 'rgba(250,204,21,0.22)') + '"></div>';
+    });
+    if (colHoy >= 0) over += '<div class="pg-strip pg-hoy" style="left:' + (colHoy*cw) + 'px;width:' + cw + 'px"></div>';
+
+    function celdasIzq(vals, cls, extra) {
+      return '<div class="pg-l ' + cls + '" style="width:' + leftW + 'px">' + LC.map(function(c) {
+        var v = vals[c.k]; var st = ''; if (v && v.st) st = v.st;
+        return '<div class="pg-lc2 pg-c-' + c.k + '" style="width:' + c.w + 'px;' + st + '">' + (v ? (v.h != null ? v.h : esc(v.v)) : '') + '</div>';
+      }).join('') + '</div>';
     }
 
-    var html = visibles.map(function(r) {
-      var bars = r.items.map(function(it) {
-        var efIni = it.ini < iniAño ? iniAño : it.ini, efFin = it.fin > finAño ? finAño : it.fin;
-        var dIni = diaDelAño(efIni, año), dFin = diaDelAño(efFin, año), dur = dFin - dIni + 1;
-        if (dur <= 0) return '';
-        _ganttItems[it.id] = it;
-        var label = dur >= 6 ? it.habiles + ' d' : '';
-        var cls = 'gantt-bar ' + (it.tipo === 'real' ? 'otorgada' : 'estimado') + (it.pasada ? ' pasada' : '') + (it.dup ? ' dup' : '');
-        var tip = (it.tipo === 'real' ? 'Otorgada' : 'Estimada') + ' · ' + isoAddmmyyyy(isoDate(it.ini)) + ' al ' + isoAddmmyyyy(isoDate(it.fin)) + ' · ' + it.habiles + ' días hábiles';
-        return '<div class="' + cls + '" style="left:' + pct(dIni,total) + ';width:' + pct(dur,total) + '" title="' + esc(tip) + '" onclick="abrirDetalle(\'' + it.id + '\')">' + label + '</div>';
-      }).join('');
-      return '<div class="gantt-row">' +
-        '<div class="gantt-person"><div class="gantt-person-name' + (r.pend ? ' pendiente' : '') + '" title="' + esc(r.nombre) + '">' + esc(r.nombre) + '</div><div class="gantt-person-meta">' + esc(r.meta) + '</div></div>' +
-        '<div class="gantt-timeline"><div class="gantt-grid-lines">' + gridLines + '</div>' + ticks + todayLine + bars + '</div>' +
-        (r.pend ? '<div class="gantt-total cero">⏳ sin fechas</div>' : '<div class="gantt-total">' + r.total + '</div>') +
-        '</div>';
-    }).join('');
+    // fila "PERSONAL FUERA" (suma por día)
+    var fuera = '';
+    cols.forEach(function(c, ix) {
+      var n = (plan.cob[c.iso] || []).length; if (!n) return;
+      var cc = n >= proyUmbral ? '#dc2626' : (n >= 3 ? '#fb923c' : (n === 2 ? '#fcd34d' : '#fef3c7'));
+      fuera += '<div class="pg-cnt" style="left:' + (ix*cw) + 'px;width:' + cw + 'px;background:' + cc + ';color:' + (n >= 3 ? '#fff' : '#78350f') + '" title="' + esc(isoAddmmyyyy(c.iso) + ' · ' + n + ' fuera: ' + plan.cob[c.iso].join('; ')) + '">' + n + '</div>';
+    });
+    var html = '<div class="pg-row pg-sum">' + celdasIzq({ t: { v: 'PERSONAL FUERA (días hábiles)' } }, 'pg-sumL') + '<div class="pg-r" style="width:' + totalW + 'px">' + fuera + '</div></div>';
 
-    contenedor.innerHTML = '<div class="gantt-card"><div class="gantt-inner" style="min-width:820px;">' +
-      '<div class="gantt-header-row"><div class="gantt-name-col">Equipo <span style="font-weight:400;opacity:0.7">(' + visibles.length + ')</span></div><div class="gantt-months">' + monthHeaders + '</div><div class="gantt-total-h">Háb.</div></div>' +
-      '<div class="gantt-body">' + html + '</div></div></div>';
+    visibles.forEach(function(r, pi) {
+      var n = pi + 1;
+      var addBtn = '<button class="pg-add" title="Agregar licencia a esta persona" onclick="event.stopPropagation();cargarFechasDe(\'' + esc(r.lp) + '\')">＋</button>';
+      html += '<div class="pg-row pg-grupo" id="pgf_' + r.idx + '">' + celdasIzq({
+        n: { v: n },
+        t: { h: '<span class="pg-nom' + (r.pend ? ' pend' : '') + '" title="' + esc(r.nombre + ' · ' + r.meta) + '">' + esc(r.nombre) + '</span>' + (r.lp ? addBtn : '') },
+        d: { v: r.pend ? '' : r.total },
+        a: { h: r.pend ? '<span class="pg-sinf">⏳ sin fechas</span>' : '' }
+      }, 'pg-gl') + '<div class="pg-r" style="width:' + totalW + 'px"></div></div>';
+      r.items.forEach(function(it, k) {
+        _ganttItems[it.id] = it;
+        var tipoTxt = it.tipo === 'real' ? 'Licencia otorgada' : 'Licencia estimada' + (it.dup ? ' (ya cubierta)' : '');
+        var ix = idxBarra(cols, it.ini, it.fin), bar = '';
+        if (ix) {
+          var w = (ix[1] - ix[0] + 1) * cw;
+          var cls = 'pg-bar ' + (it.tipo === 'real' ? 'real' : 'est') + (it.pasada ? ' pasada' : '') + (it.dup ? ' dup' : '');
+          bar = '<div class="' + cls + '" style="left:' + (ix[0]*cw) + 'px;width:' + w + 'px" title="' + esc(tipoTxt + ' · ' + isoAddmmyyyy(isoDate(it.ini)) + ' al ' + isoAddmmyyyy(isoDate(it.fin)) + ' · ' + it.habiles + ' días hábiles') + '" onclick="abrirDetalle(\'' + it.id + '\')">' + (w >= 30 ? it.habiles + ' d' : '') + '</div>';
+        }
+        html += '<div class="pg-row pg-tramo" id="pgt_' + esc(it.id) + '">' + celdasIzq({
+          n: { v: n + '.' + (k + 1) },
+          t: { h: '<span class="pg-tr ' + (it.tipo === 'real' ? 'real' : 'est') + '" onclick="abrirDetalle(\'' + it.id + '\')">' + tipoTxt + (it.nota ? ' <span class="pg-nota" title="' + esc(it.nota) + '">📝</span>' : '') + '</span>' },
+          i: { v: isoAddmmyyyy(isoDate(it.ini)) }, f: { v: isoAddmmyyyy(isoDate(it.fin)) },
+          d: { v: it.habiles },
+          a: { v: it.avance + '%', st: 'background:' + colorAvance(it.avance) }
+        }, 'pg-tl') + '<div class="pg-r" style="width:' + totalW + 'px">' + bar + '</div></div>';
+      });
+    });
+
+    var prev = document.getElementById('pgScroll'), sl = null, st = null;
+    if (prev && _pgAñoPrev === año && _pgVistaPrev === proyVista) { sl = prev.scrollLeft; st = prev.scrollTop; }
+    _pgAñoPrev = año; _pgVistaPrev = proyVista;
+
+    contenedor.innerHTML = '<div class="pg-scroll" id="pgScroll" style="--cw:' + cw + 'px"><div class="pg-inner" style="width:' + (leftW + totalW) + 'px">' +
+      '<div class="pg-head"><div class="pg-hleft" style="width:' + leftW + 'px">' + hLeft + '</div>' +
+      '<div class="pg-hright" style="width:' + totalW + 'px"><div class="pg-hrow">' + hMes + '</div><div class="pg-hrow">' + hSem + '</div><div class="pg-hrow">' + hLet + '</div><div class="pg-hrow">' + hNum + '</div></div></div>' +
+      '<div class="pg-body"><div class="pg-over" style="left:' + leftW + 'px;width:' + totalW + 'px">' + over + '</div>' + html + '</div></div></div>';
+
+    var sc = document.getElementById('pgScroll');
+    if (sl != null) { sc.scrollLeft = sl; sc.scrollTop = st; }
+    else if (colHoy >= 0) sc.scrollLeft = Math.max(0, colHoy * cw - 120);
     renderCobertura(plan);
   }
 
@@ -2150,70 +2482,206 @@
     }
   }
 
-  // ── Feriados ─────────────────────────────────────────────────
-  function abrirFeriados() { renderFeriados(); document.getElementById('feriadosOverlay').classList.add('open'); }
+  // ── Feriados: modal para ver, editar, mover, agregar y borrar ──
+  function abrirFeriados() { ferAño = ganttAño; renderFeriados(); document.getElementById('feriadosOverlay').classList.add('open'); }
   function cerrarFeriados() { document.getElementById('feriadosOverlay').classList.remove('open'); }
   function cerrarFeriadosSiOverlay(e) { if (e.target === document.getElementById('feriadosOverlay')) cerrarFeriados(); }
+  function ferAñoMover(d) { ferAño += d; renderFeriados(); }
+
   function renderFeriados() {
-    var año = ganttAño, p = año + '-';
-    document.getElementById('feriadosTitulo').textContent = '🗓 Feriados ' + año;
-    var claves = Object.keys(FERIADOS_BASE).concat(Object.keys(feriadosTabla)).filter(function(k, i, a) { return k.indexOf(p) === 0 && a.indexOf(k) === i; }).sort();
-    document.getElementById('feriadosLista').innerHTML = claves.length ? claves.map(function(k) {
-      var f = feriadoInfo(k), d = parseFechaObj(k), enTabla = !!feriadosTabla[k];
-      return '<div class="fer-fila"><span class="f-fecha">' + DIAS_ES[d.getDay()] + ' ' + isoAddmmyyyy(k).slice(0,5) + '</span>' +
-        '<span class="f-nombre">' + esc(f.nombre) + (FERIADOS_BASE[k] ? ' <span class="f-base">(base)</span>' : '') + '</span>' +
-        '<label style="font-size:0.75rem;white-space:nowrap;"><input type="checkbox" ' + (f.descuenta ? 'checked' : '') + ' onchange="toggleDescuenta(\'' + k + '\', this.checked)"> descuenta</label>' +
-        (enTabla && !FERIADOS_BASE[k] ? '<button class="btn-danger" style="padding:2px 8px;font-size:0.7rem;" onclick="borrarFeriado(\'' + k + '\')">🗑</button>' : '') + '</div>';
-    }).join('') : '<div style="color:var(--gris);font-size:0.85rem;padding:0.5rem 0;">No hay feriados cargados para ' + año + '. Agregalos abajo.</div>';
-    document.getElementById('feriadosNota').style.display = feriadosTablaOk ? 'none' : '';
-    document.getElementById('feriadosNota').className = 'est-info warn';
-    document.getElementById('feriadosNota').textContent = feriadosTablaOk ? '' : '⚠️ Para poder guardar cambios corré primero licencias_feriados_schema.sql en Supabase. Mientras tanto se usan los feriados base 2027 del sistema.';
-  }
-  async function guardarFeriado(fecha, nombre, descuenta) {
-    var res = await supabaseClient.from('licencias_feriados').upsert({ fecha: fecha, nombre: nombre, descuenta: descuenta });
-    if (res.error) { alert('No se pudo guardar el feriado: ' + res.error.message + '\n¿Corriste licencias_feriados_schema.sql?'); return false; }
-    await cargarFeriados(); renderFeriados(); renderGantt();
-    return true;
-  }
-  function toggleDescuenta(iso, valor) { var f = feriadoInfo(iso); guardarFeriado(iso, f ? f.nombre : '', valor); }
-  async function agregarFeriado() {
-    var fecha = document.getElementById('ferFecha').value, nombre = str(document.getElementById('ferNombre').value);
-    if (!fecha || !nombre) { alert('Poné la fecha y el nombre del feriado.'); return; }
-    if (await guardarFeriado(fecha, nombre, true)) { document.getElementById('ferFecha').value = ''; document.getElementById('ferNombre').value = ''; }
-  }
-  async function borrarFeriado(iso) {
-    if (!confirm('¿Sacar este feriado de la lista?')) return;
-    var res = await supabaseClient.from('licencias_feriados').delete().eq('fecha', iso);
-    if (res.error) { alert('Error: ' + res.error.message); return; }
-    await cargarFeriados(); renderFeriados(); renderGantt();
+    var año = ferAño, lista = feriadosDelAño(año), ro = !!window.SOLO_LECTURA || !feriadosTablaOk;
+    var guardado = !!feriadosAñosTabla[String(año)], hayBase = baseDelAño(año).length > 0;
+    document.getElementById('ferAñoLabel').textContent = año;
+    var habiles = contarHabiles(new Date(año, 0, 1), new Date(año, 11, 31));
+    document.getElementById('ferResumen').textContent = lista.length + ' fechas · ' + habiles + ' días hábiles en el año';
+    var nota = document.getElementById('feriadosNota');
+    if (!feriadosTablaOk) { nota.className = 'est-info warn'; nota.style.display = ''; nota.innerHTML = '⚠️ Para poder guardar cambios corré primero <b>licencias_feriados_schema.sql</b> en Supabase. Mientras tanto se usan los feriados base del sistema (solo lectura).'; }
+    else if (!guardado && hayBase) { nota.className = 'est-info'; nota.style.display = ''; nota.innerHTML = 'Estos son los feriados base del sistema para ' + año + '. En cuanto edites, muevas, agregues o borres algo, se guarda este calendario en la base y pasa a mandar la base.' + (ro ? '' : ' <button class="btn-secondary" style="padding:2px 8px;font-size:0.72rem;" onclick="guardarBaseFeriados()">💾 Guardar este calendario ahora</button>'); }
+    else if (!guardado) { nota.className = 'est-info warn'; nota.style.display = ''; nota.textContent = 'No hay feriados cargados para ' + año + '. Agregalos abajo.'; }
+    else nota.style.display = 'none';
+
+    var opt = function(sel) { return Object.keys(TIPOS_FER).map(function(t) { return '<option value="' + t + '"' + (t === sel ? ' selected' : '') + '>' + TIPOS_FER[t] + '</option>'; }).join(''); };
+    document.getElementById('feriadosLista').innerHTML = lista.length ? '<div class="fer-cab"><span style="width:158px">Fecha</span><span style="flex:1">Nombre</span><span style="width:128px">Tipo</span><span style="width:78px;text-align:center">Descuenta</span><span style="width:30px"></span></div>' + lista.map(function(f) {
+      var d = parseFechaObj(f.iso), fin = (d.getDay() === 0 || d.getDay() === 6);
+      var dia = '<span class="f-dia' + (fin ? ' fin' : '') + '" title="' + (fin ? 'Cae en fin de semana: no cambia los días hábiles' : '') + '">' + DIAS_ES[d.getDay()] + '</span>';
+      if (ro) return '<div class="fer-fila">' + '<span class="f-fecha">' + dia + ' ' + isoAddmmyyyy(f.iso).slice(0, 5) + '</span><span class="f-nombre">' + esc(f.nombre) + '</span><span style="width:128px">' + esc(TIPOS_FER[f.tipo] || f.tipo) + '</span><span style="width:78px;text-align:center">' + (f.descuenta ? '✔' : '—') + '</span><span style="width:30px"></span></div>';
+      return '<div class="fer-fila"><span class="f-fecha">' + dia + '<input type="date" value="' + f.iso + '" min="' + año + '-01-01" max="' + año + '-12-31" title="Cambiá la fecha para correr el feriado" onchange="moverFeriado(\'' + f.iso + '\', this.value)"></span>' +
+        '<input type="text" class="f-nombre" value="' + esc(f.nombre) + '" onchange="editarFeriado(\'' + f.iso + '\', \'nombre\', this.value)">' +
+        '<select style="width:128px" onchange="editarFeriado(\'' + f.iso + '\', \'tipo\', this.value)">' + opt(f.tipo) + '</select>' +
+        '<span style="width:78px;text-align:center"><input type="checkbox" ' + (f.descuenta ? 'checked' : '') + ' title="Si está tildado, ese día NO cuenta como hábil" onchange="editarFeriado(\'' + f.iso + '\', \'descuenta\', this.checked)"></span>' +
+        '<button class="btn-danger" style="padding:2px 7px;font-size:0.72rem;width:30px" title="Borrar" onclick="borrarFeriado(\'' + f.iso + '\')">🗑</button></div>';
+    }).join('') : '';
+    document.getElementById('ferAdd').style.display = ro ? 'none' : '';
+    document.getElementById('ferPie').innerHTML = (!ro && guardado && hayBase) ? '<button class="btn-secondary" style="font-size:0.74rem" onclick="restaurarBaseFeriados()">↺ Volver a los feriados base de ' + año + '</button>' : '';
+    if (!ro) document.getElementById('ferFecha').setAttribute('min', año + '-01-01'), document.getElementById('ferFecha').setAttribute('max', año + '-12-31');
   }
 
-  // ── Exportar a Excel ─────────────────────────────────────────
+  // Todas las operaciones: se aseguran de que el año esté guardado en la base, ejecutan y recargan.
+  async function ferOp(fn) {
+    if (!feriadosTablaOk) { alert('Para editar feriados corré primero licencias_feriados_schema.sql en Supabase.'); return false; }
+    try {
+      var r = await fn();
+      if (r && r.error) throw r.error;
+      await cargarFeriados(); renderFeriados(); renderGantt();
+      return true;
+    } catch (e) {
+      alert('No se pudo guardar el cambio: ' + (e.message || e) + '\n(¿corriste la versión nueva de licencias_feriados_schema.sql?)');
+      await cargarFeriados(); renderFeriados();
+      return false;
+    }
+  }
+  async function ferAsegurarAño(año) {
+    if (feriadosAñosTabla[String(año)]) return;
+    var rows = baseDelAño(año).map(function(f) { return { fecha: f.iso, nombre: f.nombre, tipo: f.tipo, descuenta: f.descuenta }; });
+    if (!rows.length) return;
+    var r = await supabaseClient.from('licencias_feriados').upsert(rows);
+    if (r.error) throw r.error;
+  }
+  function guardarBaseFeriados() { ferOp(function() { return ferAsegurarAño(ferAño); }); }
+  function editarFeriado(iso, campo, valor) {
+    if (campo === 'nombre') valor = str(valor);
+    ferOp(async function() {
+      await ferAsegurarAño(parseInt(iso.slice(0, 4), 10));
+      var p = {}; p[campo] = valor;
+      return supabaseClient.from('licencias_feriados').update(p).eq('fecha', iso);
+    });
+  }
+  function moverFeriado(iso, nuevo) {
+    if (!nuevo || nuevo === iso) return;
+    if (nuevo.slice(0, 4) !== iso.slice(0, 4)) { alert('Para mover un feriado a otro año agregalo en ese año y borrá este.'); renderFeriados(); return; }
+    if (feriadoInfo(nuevo)) { alert('Ya hay un feriado cargado el ' + isoAddmmyyyy(nuevo) + '.'); renderFeriados(); return; }
+    ferOp(async function() {
+      await ferAsegurarAño(parseInt(iso.slice(0, 4), 10));
+      return supabaseClient.from('licencias_feriados').update({ fecha: nuevo }).eq('fecha', iso);
+    });
+  }
+  async function agregarFeriado() {
+    var fecha = document.getElementById('ferFecha').value, nombre = str(document.getElementById('ferNombre').value), tipo = document.getElementById('ferTipo').value;
+    if (!fecha || !nombre) { alert('Poné la fecha y el nombre.'); return; }
+    if (feriadoInfo(fecha)) { alert('Ya hay un feriado cargado el ' + isoAddmmyyyy(fecha) + '.'); return; }
+    var ok = await ferOp(async function() {
+      await ferAsegurarAño(parseInt(fecha.slice(0, 4), 10));
+      return supabaseClient.from('licencias_feriados').upsert({ fecha: fecha, nombre: nombre, tipo: tipo, descuenta: tipo !== 'no_laborable' });
+    });
+    if (ok) { document.getElementById('ferFecha').value = ''; document.getElementById('ferNombre').value = ''; }
+  }
+  function borrarFeriado(iso) {
+    var año = parseInt(iso.slice(0, 4), 10);
+    if (feriadosDelAño(año).length <= 1) { alert('No se puede dejar el año sin ninguna fecha. Si no querés que descuente, destildá "Descuenta".'); return; }
+    if (!confirm('¿Borrar el feriado del ' + isoAddmmyyyy(iso) + '?')) return;
+    ferOp(async function() {
+      await ferAsegurarAño(año);
+      return supabaseClient.from('licencias_feriados').delete().eq('fecha', iso);
+    });
+  }
+  function restaurarBaseFeriados() {
+    if (!confirm('Se descartan los cambios hechos a los feriados de ' + ferAño + ' y vuelven los feriados base del sistema. ¿Seguir?')) return;
+    ferOp(function() { return supabaseClient.from('licencias_feriados').delete().gte('fecha', ferAño + '-01-01').lte('fecha', ferAño + '-12-31'); });
+  }
+
+  // ── Exportar a Excel (mismo diseño que la vista: encabezados mes/semana/día y celdas coloreadas) ──
   async function exportarProyeccionExcel() {
     if (!_plan) return;
     if (typeof ExcelJS === 'undefined') { alert('No se pudo cargar el generador de Excel (ExcelJS). Revisá la conexión.'); return; }
+    var año = _plan.año, plan = _plan, filas = plan.filas;
+    var cols = columnasRango(new Date(año, 0, 1), new Date(año, 11, 31));
     var wb = new ExcelJS.Workbook();
-    var ws = wb.addWorksheet('Proyección ' + _plan.año);
-    ws.columns = [
-      { header: 'Personal', width: 34 }, { header: 'LP', width: 10 }, { header: 'Tipo', width: 11 },
-      { header: 'Inicio', width: 15 }, { header: 'Fin', width: 15 }, { header: 'Días hábiles', width: 13 },
-      { header: 'Reintegro', width: 15 }, { header: 'Nota', width: 40 }
-    ];
-    _plan.filas.forEach(function(r) {
-      if (!r.items.length) { ws.addRow([r.nombre, r.lp, 'PENDIENTE', '', '', '', '', 'Todavía sin fechas']); return; }
-      r.items.forEach(function(it) {
-        ws.addRow([r.nombre, r.lp, it.tipo === 'real' ? 'Otorgada' : 'Estimada', fmtLargo(it.ini), fmtLargo(it.fin), it.habiles, fmtLargo(it.reint), it.nota]);
+    var ws = wb.addWorksheet('Cronograma ' + año, { views: [{ state: 'frozen', xSplit: 6, ySplit: 7 }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+    var C0 = 7, last = C0 + cols.length - 1;
+    var hx = function(h) { return 'FF' + h.replace('#', '').toUpperCase(); };
+    var fill = function(cell, h) { cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: hx(h) } }; };
+    var thin = { style: 'thin', color: { argb: 'FFD9D9D9' } };
+    var borde = { top: thin, left: thin, bottom: thin, right: thin };
+    var utc = function(d) { return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
+    var mezcla = function(p) { var a = [255, 255, 255], b = [99, 190, 123], c = a.map(function(v, i) { return Math.round(v + (b[i] - v) * p / 100); }); return c.map(function(v) { return v.toString(16).padStart(2, '0'); }).join(''); };
+
+    ws.columns = [{ width: 7 }, { width: 38 }, { width: 12 }, { width: 12 }, { width: 10 }, { width: 10 }].concat(cols.map(function() { return { width: 2.9 }; }));
+    ws.mergeCells(1, 1, 1, 14);
+    var t = ws.getCell(1, 1); t.value = 'PROYECCIÓN DE LICENCIAS ' + año; t.font = { bold: true, size: 22, color: { argb: 'FF2F5597' } }; ws.getRow(1).height = 34;
+    ws.getCell(2, 1).value = 'División Tiro — días hábiles (sin sábados, domingos ni feriados)'; ws.getCell(2, 1).font = { italic: true, color: { argb: 'FF595959' } };
+    ws.getCell(3, 1).value = 'Generado: ' + isoAddmmyyyy(isoDate(new Date())); ws.getCell(3, 1).font = { size: 9, color: { argb: 'FF7F7F7F' } };
+
+    // encabezados izquierdos (combinados en 4 filas)
+    ['Nº', 'PERSONAL / LICENCIA', 'INICIO', 'FIN', 'DÍAS HÁB.', 'AVANCE'].forEach(function(h, i) {
+      ws.mergeCells(4, i + 1, 7, i + 1);
+      var c = ws.getCell(4, i + 1); c.value = h; fill(c, '#d9d9d9'); c.font = { bold: true, size: 9 };
+      c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; c.border = borde;
+    });
+    // mes / semana / letra / número
+    for (var i = 0; i < cols.length;) {
+      var j = i; while (j < cols.length && cols[j].m === cols[i].m) j++;
+      ws.mergeCells(4, C0 + i, 4, C0 + j - 1);
+      var cm = ws.getCell(4, C0 + i); cm.value = MESES_LARGO[cols[i].m]; fill(cm, PG_MES_HEAD[cols[i].m % 4]);
+      cm.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10 }; cm.alignment = { horizontal: 'center', vertical: 'middle' };
+      i = j;
+    }
+    for (var i2 = 0; i2 < cols.length;) {
+      var j2 = i2; while (j2 < cols.length && cols[j2].wk === cols[i2].wk) j2++;
+      ws.mergeCells(5, C0 + i2, 5, C0 + j2 - 1);
+      var cs = ws.getCell(5, C0 + i2); cs.value = (j2 - i2 >= 3 ? 'SEMANA ' : 'S') + cols[i2].wk; fill(cs, PG_MES_SEM[cols[i2].m % 4]);
+      cs.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 8 }; cs.alignment = { horizontal: 'center', vertical: 'middle' };
+      i2 = j2;
+    }
+    cols.forEach(function(c, ix) {
+      var fer = c.fer && c.fer.descuenta;
+      var l = ws.getCell(6, C0 + ix); l.value = ['', 'L', 'M', 'X', 'J', 'V'][c.w]; fill(l, fer ? '#fca5a5' : PG_MES_DIA[c.m % 4]); l.font = { bold: true, size: 8 }; l.alignment = { horizontal: 'center' }; l.border = borde;
+      var n = ws.getCell(7, C0 + ix); n.value = c.d.getDate(); n.font = { size: 7, color: { argb: fer ? 'FFB91C1C' : 'FF595959' } }; n.alignment = { horizontal: 'center' }; n.border = borde; if (fer) fill(n, '#fee2e2');
+    });
+
+    var r = 8;
+    var estiloFila = function(row, bg) { for (var k = 1; k <= last; k++) { var cc = row.getCell(k); if (bg) fill(cc, bg); cc.border = borde; } row.height = 16; };
+    // fila de personal fuera
+    var rowF = ws.getRow(r); estiloFila(rowF, '#f2f2f2'); rowF.getCell(2).value = 'PERSONAL FUERA (días hábiles)'; rowF.getCell(2).font = { bold: true, size: 9 };
+    cols.forEach(function(c, ix) {
+      var n = (plan.cob[c.iso] || []).length, cell = rowF.getCell(C0 + ix);
+      if (n) { cell.value = n; fill(cell, n >= proyUmbral ? '#dc2626' : (n >= 3 ? '#fb923c' : (n === 2 ? '#fcd34d' : '#fef3c7'))); cell.font = { size: 8, bold: true, color: { argb: n >= 3 ? 'FFFFFFFF' : 'FF78350F' } }; cell.alignment = { horizontal: 'center' }; }
+    });
+    r++;
+    filas.forEach(function(p, pi) {
+      var g = ws.getRow(r); estiloFila(g, '#d9d9d9');
+      g.getCell(1).value = pi + 1; g.getCell(2).value = p.nombre + (p.lp ? '  (LP ' + p.lp + ')' : '');
+      g.getCell(5).value = p.pend ? '' : p.total; g.getCell(2).font = { bold: true, size: 10, color: { argb: p.pend ? 'FFB45309' : 'FF000000' } };
+      if (p.pend) { g.getCell(6).value = 'SIN FECHAS'; g.getCell(6).font = { bold: true, size: 8, color: { argb: 'FFB45309' } }; }
+      g.getCell(1).alignment = { horizontal: 'center' }; g.getCell(5).alignment = { horizontal: 'center' };
+      r++;
+      p.items.forEach(function(it, k) {
+        var row = ws.getRow(r); estiloFila(row, null);
+        cols.forEach(function(c, ix) { if (c.fer) fill(row.getCell(C0 + ix), c.fer.descuenta ? '#fee2e2' : '#fef9c3'); });
+        row.getCell(1).value = (pi + 1) + '.' + (k + 1); row.getCell(1).alignment = { horizontal: 'center' }; row.getCell(1).font = { size: 9 };
+        row.getCell(2).value = (it.tipo === 'real' ? 'Licencia otorgada' : 'Licencia estimada' + (it.dup ? ' (ya cubierta)' : '')) + (it.nota ? ' — ' + it.nota : ''); row.getCell(2).font = { size: 9 };
+        row.getCell(3).value = utc(it.ini); row.getCell(3).numFmt = 'dd/mm/yyyy';
+        row.getCell(4).value = utc(it.fin); row.getCell(4).numFmt = 'dd/mm/yyyy';
+        row.getCell(5).value = it.habiles; row.getCell(6).value = it.avance / 100; row.getCell(6).numFmt = '0%';
+        [3, 4, 5, 6].forEach(function(q) { row.getCell(q).alignment = { horizontal: 'center' }; row.getCell(q).font = { size: 9 }; });
+        if (it.avance > 0) fill(row.getCell(6), '#' + mezcla(Math.round(18 + 62 * it.avance / 100)));
+        var ix = idxBarra(cols, it.ini, it.fin);
+        if (ix) for (var q = ix[0]; q <= ix[1]; q++) fill(row.getCell(C0 + q), it.pasada ? '#a6a6a6' : (it.tipo === 'real' ? '#5b9bd5' : '#ed7d31'));
+        r++;
       });
     });
-    var h = ws.getRow(1);
-    h.font = { bold: true, color: { argb: 'FFFFFFFF' } };
-    h.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1A3A6B' } };
-    ws.views = [{ state: 'frozen', ySplit: 1 }];
-    ws.eachRow(function(row, n) { if (n > 1 && row.getCell(3).value === 'PENDIENTE') row.eachCell(function(c) { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF3C7' } }; }); });
+
+    // Hoja 2: listado plano (filtrable)
+    var w2 = wb.addWorksheet('Listado');
+    w2.columns = [{ header: 'Personal', width: 34 }, { header: 'LP', width: 10 }, { header: 'Tipo', width: 12 }, { header: 'Inicio', width: 15 }, { header: 'Fin', width: 15 }, { header: 'Días hábiles', width: 13 }, { header: 'Reintegro', width: 15 }, { header: 'Nota', width: 40 }];
+    filas.forEach(function(p) {
+      if (!p.items.length) { w2.addRow([p.nombre, p.lp, 'PENDIENTE', '', '', '', '', 'Todavía sin fechas']); return; }
+      p.items.forEach(function(it) { w2.addRow([p.nombre, p.lp, it.tipo === 'real' ? 'Otorgada' : 'Estimada', fmtLargo(it.ini), fmtLargo(it.fin), it.habiles, fmtLargo(it.reint), it.nota]); });
+    });
+    var h2 = w2.getRow(1); h2.font = { bold: true, color: { argb: 'FFFFFFFF' } }; fill(h2.getCell(1), '#1a3a6b');
+    for (var k2 = 1; k2 <= 8; k2++) fill(h2.getCell(k2), '#1a3a6b');
+    w2.views = [{ state: 'frozen', ySplit: 1 }]; w2.autoFilter = { from: 'A1', to: 'H1' };
+    // Hoja 3: alertas  /  Hoja 4: feriados
+    var w3 = wb.addWorksheet('Alertas'); w3.columns = [{ header: 'Nivel', width: 12 }, { header: 'Alerta', width: 120 }];
+    calcularAlertas(plan).forEach(function(a) { w3.addRow([a.nivel === 'rojo' ? 'CRÍTICA' : (a.nivel === 'amarillo' ? 'AVISO' : 'INFO'), a.texto.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')]); });
+    w3.getRow(1).font = { bold: true };
+    var w4 = wb.addWorksheet('Feriados ' + año); w4.columns = [{ header: 'Fecha', width: 14 }, { header: 'Día', width: 8 }, { header: 'Nombre', width: 52 }, { header: 'Tipo', width: 20 }, { header: 'Descuenta', width: 12 }];
+    feriadosDelAño(año).forEach(function(f) { var d = parseFechaObj(f.iso); w4.addRow([isoAddmmyyyy(f.iso), DIAS_ES[d.getDay()], f.nombre, TIPOS_FER[f.tipo] || f.tipo, f.descuenta ? 'Sí' : 'No']); });
+    w4.getRow(1).font = { bold: true };
+
     var buf = await wb.xlsx.writeBuffer();
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-    a.download = 'Proyeccion_Licencias_' + _plan.año + '.xlsx';
+    a.download = 'Proyeccion_Licencias_' + año + '.xlsx';
     document.body.appendChild(a); a.click(); a.remove();
   }
 
